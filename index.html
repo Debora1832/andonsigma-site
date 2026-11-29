@@ -1,829 +1,481 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Andon Sigma — Automação de Processos e Sistemas de Gestão | Curitiba</title>
-<meta name="description" content="Automação de planilhas, rotinas, agendamento e atendimento, sistemas de gestão sob medida, Power BI e IA aplicada para empresas de todos os tamanhos. Curitiba e todo o Brasil.">
-<meta name="theme-color" content="#0A1224">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#0A1224; --bg2:#0E1830; --card:rgba(255,255,255,.035); --line:rgba(255,255,255,.08);
-  --navy:#14213D; --amber:#F2A900; --amber2:#FFC94D; --text:#E8ECF4; --muted:#93A0B8; --green:#3DDC97;
-  --r:18px;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;overflow-x:hidden}
-section,header,footer{overflow-x:clip}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0;letter-spacing:-.02em;line-height:1.1}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
-.kicker{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--amber);letter-spacing:.08em;text-transform:uppercase;display:inline-flex;align-items:center;gap:10px}
-.kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 12px var(--amber)}
-.grad{background:linear-gradient(90deg,var(--amber),var(--amber2),var(--green),var(--amber));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 8s linear infinite}
-@keyframes shine{to{background-position:300% 0}}
-.hero-net{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.7;-webkit-mask-image:radial-gradient(ellipse 85% 75% at 60% 45%,#000 35%,transparent 85%);mask-image:radial-gradient(ellipse 85% 75% at 60% 45%,#000 35%,transparent 85%)}
-.card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:conic-gradient(from var(--ang,0deg),transparent 0 70%,rgba(242,169,0,.9) 80%,rgba(61,220,151,.9) 88%,transparent 95%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s;pointer-events:none}
-.card:hover::before{opacity:1;animation:spin-b 3s linear infinite}
-@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
-@keyframes spin-b{to{--ang:360deg}}
-.ft-status{display:inline-flex;align-items:center;gap:8px}
-.ft-status i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 2s ease-in-out infinite}
-
-/* fundo tecnológico */
-.bg-grid{position:fixed;inset:0;z-index:-2;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 80%);opacity:.6}
-.glow{position:absolute;border-radius:50%;filter:blur(90px);z-index:-1;pointer-events:none}
-
-/* header */
-header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(10,18,36,.72);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700}
-.brand span{font-weight:400}
-.links{display:flex;align-items:center;gap:28px;font-size:15px;color:var(--muted)}
-.links a:hover{color:var(--text)}
-.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:12px;font-weight:600;font-size:15px;transition:.25s;white-space:nowrap}
-.btn-amber{background:var(--amber);color:#0A1224;box-shadow:0 0 0 0 rgba(242,169,0,.5)}
-.btn-amber:hover{background:var(--amber2);box-shadow:0 8px 32px -6px rgba(242,169,0,.55);transform:translateY(-1px)}
-.btn-ghost{border:1px solid rgba(255,255,255,.18);color:var(--text)}
-.btn-ghost:hover{border-color:var(--amber);color:var(--amber)}
-.links .btn{height:42px;color:#0A1224}
-
-/* hero */
-.hero{position:relative;padding:96px 0 64px}
-.hero-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:center}
-.hero h1{font-size:clamp(42px,6vw,72px);font-weight:700;margin:22px 0 22px}
-.hero p.lead{font-size:19px;color:var(--muted);max-width:580px;margin:0 0 34px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px}
-.tag{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card)}
-
-/* painel animado do hero */
-.console{position:relative;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:linear-gradient(180deg,rgba(20,33,61,.85),rgba(10,18,36,.9));box-shadow:0 30px 80px -20px rgba(0,0,0,.6),0 0 0 1px rgba(242,169,0,.06) inset;overflow:hidden}
-.console-top{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line);font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;color:var(--muted)}
-.dot{width:10px;height:10px;border-radius:50%;background:#2A3754}
-.dot.a{background:var(--amber);box-shadow:0 0 10px var(--amber)}
-.status{margin-left:auto;display:flex;align-items:center;gap:6px;color:var(--green)}
-.status i{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 1.6s infinite}
-.flow{padding:26px 22px 8px}
-.flow svg{width:100%;height:auto;display:block}
-.flow .path{stroke:rgba(255,255,255,.14);stroke-width:2;fill:none;stroke-dasharray:4 6}
-.flow .pulse{fill:var(--amber);filter:drop-shadow(0 0 6px var(--amber))}
-.log{padding:6px 22px 22px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12.5px;line-height:2;color:var(--muted);min-height:150px}
-.log .ok{color:var(--green)} .log .hl{color:var(--amber)}
-.log div{opacity:0;transform:translateY(6px);animation:in .5s forwards}
-.cursor{display:inline-block;width:8px;height:14px;background:var(--amber);vertical-align:middle;animation:blink 1s steps(1) infinite}
-
-/* seções */
-section{position:relative;padding:64px 0}
-.head{max-width:760px;margin-bottom:56px}
-.head h2{font-size:clamp(32px,4.2vw,48px);margin-top:16px}
-.head p{color:var(--muted);font-size:18px;margin:16px 0 0}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.card{position:relative;border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:28px;transition:border-color .3s,transform .3s,background .3s;overflow:hidden}
-.card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(242,169,0,.10),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
-.card:hover{border-color:rgba(242,169,0,.35);transform:translateY(-3px)}
-.card:hover::after{opacity:1}
-.card h3{font-size:21px;margin:18px 0 10px}
-.card p{color:var(--muted);margin:0;font-size:15.5px}
-.ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(242,169,0,.1);border:1px solid rgba(242,169,0,.25);color:var(--amber)}
-.ico svg{width:22px;height:22px}
-.meta{margin-top:20px;padding-top:16px;border-top:1px dashed var(--line);font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12.5px;color:var(--amber)}
-.pain .num{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;color:var(--amber)}
-
-/* cases */
-.case .label{display:inline-block;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;color:var(--amber);border:1px solid rgba(242,169,0,.3);border-radius:6px;padding:3px 9px}
-.case ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
-.case li{display:flex;gap:10px;font-size:15px;color:#C9D1E0}
-.case li::before{content:"";flex:none;width:16px;height:16px;margin-top:4px;border-radius:4px;background:rgba(61,220,151,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' stroke='%233DDC97' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/12px no-repeat}
-.case.big{background:linear-gradient(135deg,rgba(242,169,0,.10),rgba(255,255,255,.02) 55%)}
-.stat{font-family:'Space Grotesk',sans-serif;font-size:44px;font-weight:700;margin-top:14px}
-
-/* como funciona */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative}
-.steps::before{content:"";position:absolute;top:27px;left:6%;right:6%;height:2px;background:linear-gradient(90deg,var(--amber),rgba(242,169,0,.1))}
-.step{position:relative}
-.step .n{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--amber);font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:500;color:var(--amber);box-shadow:0 0 24px -4px rgba(242,169,0,.6);position:relative;z-index:1}
-.step h3{font-size:19px;margin:22px 0 8px}
-.step p{color:var(--muted);margin:0;font-size:15px}
-
-/* sobre */
-.about{display:grid;grid-template-columns:360px 1fr;gap:56px;align-items:start}
-.photo{position:relative;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.12)}
-.photo img{display:block;width:100%;height:auto}
-.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(10,18,36,.7))}
-.photo .badge{position:absolute;left:16px;bottom:16px;z-index:1;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;background:rgba(10,18,36,.8);border:1px solid rgba(242,169,0,.4);color:var(--amber);border-radius:8px;padding:6px 10px}
-.about p{color:#C9D1E0;font-size:17px;margin:0 0 16px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 34px}
-.chip{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12.5px;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:#C9D1E0}
-.creds{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.cred{border-left:2px solid var(--amber);padding:4px 0 4px 16px}
-.cred b{display:block;font-family:'Space Grotesk',sans-serif;font-size:17px}
-.cred span{color:var(--muted);font-size:14px}
-
-/* cta final */
-.final{border:1px solid rgba(242,169,0,.3);border-radius:28px;padding:72px 40px;text-align:center;background:radial-gradient(600px 300px at 50% 0%,rgba(242,169,0,.16),transparent 70%),var(--bg2);position:relative;overflow:hidden}
-.final h2{font-size:clamp(30px,4vw,46px);max-width:760px;margin:18px auto 16px}
-.final p{color:var(--muted);font-size:18px;max-width:600px;margin:0 auto 34px}
-.final .cta{justify-content:center}
-footer{border-top:1px solid var(--line);padding:56px 0 100px;color:var(--muted);font-size:14px;background:linear-gradient(180deg,transparent,rgba(242,169,0,.035))}
-.ft-grid{display:grid;grid-template-columns:1.4fr 1fr auto;gap:40px;align-items:start}
-.ft-brand .brand{font-size:26px;color:var(--text)}
-.ft-tag{margin:14px 0 10px;font-size:19px;line-height:1.45;color:var(--text);max-width:360px}
-.ft-loc{font-size:12.5px}
-.ft-h{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
-.ft-nav{display:flex;flex-direction:column;gap:12px}
-.ft-nav a{color:var(--text);font-size:16px;transition:color .2s}
-.ft-nav a:hover{color:var(--amber)}
-.ft-soc{display:flex;gap:12px}
-.ft-soc a{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;border:1px solid var(--line);background:var(--card);color:var(--text);transition:.2s}
-.ft-soc a:hover{border-color:var(--amber);color:var(--amber);transform:translateY(-2px)}
-.ft-soc a[href=""]{display:none}
-.ft-soc svg{width:22px;height:22px}
-.ft-bottom{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13px}
-@media (max-width:820px){.ft-grid{grid-template-columns:1fr 1fr}.ft-brand{grid-column:1/-1}}
-@media (max-width:640px){footer{padding-bottom:100px}.ft-grid{grid-template-columns:1fr;gap:32px}}
-
-/* whatsapp flutuante e chamadas */
-.wa-float{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:10px;height:56px;padding:0 20px 0 16px;border-radius:999px;background:#25D366;color:#06210f;font-weight:600;font-size:15px;box-shadow:0 12px 30px -8px rgba(37,211,102,.55);transition:.25s}
-.wa-float:hover{transform:translateY(-2px);box-shadow:0 16px 36px -8px rgba(37,211,102,.7)}
-.wa-float svg{width:24px;height:24px}
-.wa-float::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid #25D366;animation:ring 2.4s ease-out infinite}
-@keyframes ring{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}
-.inline-cta{margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;border:1px dashed rgba(242,169,0,.35);border-radius:16px;padding:20px 24px;background:rgba(242,169,0,.04)}
-.inline-cta p{margin:0;font-size:17px;color:#C9D1E0}
-.btn-wa{background:#25D366;color:#06210f}
-.btn-wa:hover{background:#3be07a;box-shadow:0 8px 28px -6px rgba(37,211,102,.55);transform:translateY(-1px)}
-.benefit .big{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;margin:16px 0 8px}
-.name-grid{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
-.name-tower{display:flex;flex-direction:column;align-items:center;gap:14px}
-.name-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}
-.name-row .card h3{margin-top:6px}
-@media (max-width:960px){.name-grid{grid-template-columns:1fr}.name-tower{display:none}}
-@media (max-width:640px){.name-row{grid-template-columns:1fr}.wa-float span{display:none}.wa-float{padding:0;width:56px;justify-content:center}}
-
-/* stack em abas */
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
-.tab-btn{font:500 14px Inter,sans-serif;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:10px 18px;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:8px}
-.tab-btn:hover{color:var(--text);border-color:rgba(255,255,255,.25)}
-.tab-btn[aria-selected="true"]{background:var(--amber);color:#0A1224;border-color:var(--amber)}
-.tab-panel{display:none;grid-template-columns:1.1fr 1fr;gap:28px;align-items:start}
-.tab-panel.active{display:grid;animation:in .45s both}
-.tab-panel h3{font-size:26px;margin:0 0 12px}
-.tab-panel p{color:#C9D1E0;margin:0 0 18px}
-.tab-panel ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.tab-panel li{display:flex;gap:10px;color:#C9D1E0;font-size:15.5px}
-.tab-panel li::before{content:"→";color:var(--amber);font-family:'JetBrains Mono',monospace}
-.tools{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start}
-.tool{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);transition:.25s;opacity:0;transform:translateY(8px)}
-.tab-panel.active .tool{animation:in .4s forwards}
-.tool:hover{border-color:var(--amber);color:var(--amber)}
-/* demo de limpeza */
-.clean{border:1px solid rgba(255,255,255,.12);border-radius:22px;background:linear-gradient(180deg,rgba(20,33,61,.8),rgba(10,18,36,.9));overflow:hidden}
-.clean-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
-.clean-top .mono{font-size:13px;color:var(--muted)}
-.clean-body{display:grid;grid-template-columns:1fr 260px;gap:0}
-.clean table{width:100%;border-collapse:collapse;font-size:14px}
-.clean th{text-align:left;font:500 12px 'JetBrains Mono',monospace;color:var(--muted);padding:12px 16px;border-bottom:1px solid var(--line);text-transform:uppercase;letter-spacing:.04em}
-.clean td{padding:11px 16px;border-bottom:1px solid rgba(255,255,255,.05);transition:background .4s,color .4s,opacity .4s}
-.clean td.bad{color:#FF8A7A;background:rgba(255,90,70,.08)}
-.clean td.fixed{color:var(--green);background:rgba(61,220,151,.08)}
-.clean tr.gone td{opacity:.25;text-decoration:line-through}
-.clean-log{border-left:1px solid var(--line);padding:16px 18px;font:12.5px/2 'JetBrains Mono',monospace;color:var(--muted)}
-.clean-log .ok{color:var(--green)}
-.score{display:flex;gap:18px;margin-top:10px}
-.score b{display:block;font:700 28px 'Space Grotesk',sans-serif;color:var(--text)}
-.score span{font-size:12px;color:var(--muted)}
-@media (max-width:960px){.tab-panel.active{grid-template-columns:1fr}.clean-body{grid-template-columns:1fr}.clean-log{border-left:0;border-top:1px solid var(--line)}}
-@media (max-width:640px){.clean table{font-size:12.5px}.clean th,.clean td{padding:9px 10px}}
-
-/* andon do logo */
-.lamp{animation:lamp 3.2s ease-in-out infinite}
-
-/* animações */
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
-@keyframes blink{50%{opacity:0}}
-@keyframes in{to{opacity:1;transform:none}}
-@keyframes lamp{0%,100%{filter:drop-shadow(0 0 2px rgba(242,169,0,.4))}50%{filter:drop-shadow(0 0 10px rgba(242,169,0,.9))}}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
-.reveal.on{opacity:1;transform:none}
-/* Barra de progresso lateral */
-.scroll-rail{position:fixed;right:12px;top:96px;bottom:104px;width:4px;border-radius:4px;background:rgba(255,255,255,.08);z-index:55;pointer-events:none}
-.scroll-fill{position:absolute;left:0;top:0;width:100%;height:0;border-radius:inherit;background:linear-gradient(var(--amber),var(--green));box-shadow:0 0 12px rgba(242,169,0,.45)}
-.scroll-dot{position:absolute;left:50%;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--amber);box-shadow:0 0 14px 3px rgba(242,169,0,.65)}
-.scroll-tick{position:absolute;left:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--bg);border:2px solid rgba(255,255,255,.28);pointer-events:auto;transition:background .3s,border-color .3s,transform .2s}
-.scroll-tick:hover{transform:scale(1.35)}
-.scroll-tick.on{background:var(--green);border-color:var(--green)}
-.scroll-tick::after{content:attr(aria-label);position:absolute;right:18px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:12px;color:var(--text);background:rgba(10,18,36,.9);border:1px solid var(--line);border-radius:8px;padding:4px 8px;opacity:0;pointer-events:none;transition:opacity .2s}
-.scroll-tick:hover::after{opacity:1}
-@media (max-width:640px){.scroll-rail{right:4px;width:3px;top:84px;bottom:96px}.scroll-tick{display:none}.scroll-dot{width:9px;height:9px;margin:-4.5px 0 0 -4.5px}}
-/* Para quem: lista em linhas */
-.seg-list{border-top:1px solid var(--line)}
-.seg{display:grid;grid-template-columns:56px 56px 1.1fr 1fr;gap:28px;align-items:center;padding:28px 8px;border-bottom:1px solid var(--line);transition:background .3s,padding .3s}
-.seg:hover{background:linear-gradient(90deg,rgba(242,169,0,.06),transparent 70%);padding-left:18px}
-.seg-n{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:14px;color:var(--amber)}
-.seg-ico{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:rgba(242,169,0,.1);border:1px solid rgba(242,169,0,.25);color:var(--amber)}
-.seg-ico svg{width:26px;height:26px}
-.seg-who h3{font-size:22px;margin:0 0 6px}
-.seg-who p{margin:0;color:var(--muted);font-size:15.5px}
-.seg-lbl{display:block;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
-.seg-pills{display:flex;flex-wrap:wrap;gap:8px}
-.seg-pill{font-size:13.5px;padding:6px 12px;border-radius:999px;border:1px solid rgba(61,220,151,.35);color:var(--green);background:rgba(61,220,151,.07)}
-@media (max-width:960px){.seg{grid-template-columns:44px 1fr;gap:16px 18px}.seg-n{display:none}.seg-ico{grid-row:span 2;align-self:start;width:44px;height:44px}.seg-sol{grid-column:2}}
-/* Serviços: bento */
-.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;grid-auto-flow:dense}
-.bento .b-big{grid-column:span 2;grid-row:span 2;background:linear-gradient(160deg,rgba(242,169,0,.09),var(--card) 55%);display:flex;flex-direction:column}
-.bento .b-big h3{font-size:30px}
-.bento .b-big p{font-size:17px}
-.bento .b-big .meta{margin-top:auto}
-.bento .b-wide{grid-column:span 2;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto 1fr;column-gap:22px;align-items:start;align-content:start}
-.bento .b-wide .meta{align-self:end;grid-column:2}
-.b-chips{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.b-chips span{font-size:13.5px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text)}
-.bento .b-wide .ico{grid-row:span 4}
-.bento .b-wide h3{margin-top:2px}
-.bento .b-accent{background:linear-gradient(150deg,rgba(61,220,151,.12),var(--card) 60%);border-color:rgba(61,220,151,.25)}
-.bento .b-accent .ico{background:rgba(61,220,151,.1);border-color:rgba(61,220,151,.3);color:var(--green)}
-.b-viz{flex:1;display:flex;flex-direction:column;margin:24px 0;border:1px solid var(--line);border-radius:14px;background:rgba(10,18,36,.55);padding:14px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px}
-.b-row{display:grid;grid-template-columns:1fr 1fr 1fr;padding:9px 10px;border-radius:8px;color:var(--text)}
-.b-row.h{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.08em}
-.b-row:not(.h){background:rgba(255,255,255,.03);margin-top:6px;opacity:0;animation:brow 6s ease-in-out infinite}
-.b-row:nth-child(3){animation-delay:.3s}.b-row:nth-child(4){animation-delay:.6s}.b-row:nth-child(5){animation-delay:.9s}.b-row:nth-child(6){animation-delay:1.2s}
-.b-row .ok{color:var(--green)}
-.b-run{margin-top:auto;padding-top:12px;color:var(--amber);display:flex;align-items:center;gap:8px;font-size:12px}
-.b-run i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 2s ease-in-out infinite}
-@keyframes brow{0%,8%{opacity:0;transform:translateX(-8px)}16%,88%{opacity:1;transform:none}100%{opacity:0}}
-@media (max-width:960px){.bento{grid-template-columns:1fr 1fr}.bento .b-big{grid-row:auto}}
-@media (max-width:640px){.bento{grid-template-columns:1fr}.bento .b-big,.bento .b-wide{grid-column:auto}.bento .b-wide{display:block}}
-/* Catálogo: acordeão */
-.cats{border-top:1px solid var(--line)}
-.cat{border-bottom:1px solid var(--line)}
-.cat summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:56px 1fr auto 28px;gap:20px;align-items:center;padding:24px 8px;transition:background .25s}
-.cat summary::-webkit-details-marker{display:none}
-.cat summary:hover{background:linear-gradient(90deg,rgba(242,169,0,.05),transparent 70%)}
-.cat-n{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:14px;color:var(--amber)}
-.cat-t{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600}
-.cat-c{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;color:var(--muted)}
-.cat-x{position:relative;width:20px;height:20px}
-.cat-x::before,.cat-x::after{content:"";position:absolute;left:0;top:9px;width:20px;height:2px;background:var(--amber);transition:transform .3s}
-.cat-x::after{transform:rotate(90deg)}
-.cat[open] .cat-x::after{transform:rotate(0)}
-.cat[open] .cat-t{color:var(--amber)}
-.cat ul{margin:0;padding:0 8px 28px 84px;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 32px}
-.cat li{position:relative;padding-left:20px;color:var(--muted);font-size:15.5px;line-height:1.55}
-.cat li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--green)}
-@media (max-width:760px){.cat summary{grid-template-columns:36px 1fr 24px;gap:12px}.cat-c{display:none}.cat-t{font-size:18px}.cat ul{grid-template-columns:1fr;padding-left:56px}}
-/* Resultados em órbita ao redor da torre */
-.orbit{position:relative;height:640px;perspective:1600px;margin-top:10px}
-.orb-tower{position:absolute;left:50%;top:50%;width:260px;height:260px;transform:translate(-50%,-56%);z-index:3;pointer-events:none}
-.orb-tower svg{position:relative;width:100%;height:100%;filter:drop-shadow(0 0 18px rgba(242,169,0,.35))}
-.orb-glow{position:absolute;inset:-60%;border-radius:50%;background:radial-gradient(closest-side,rgba(242,169,0,.28),rgba(61,220,151,.08) 55%,transparent);animation:orbglow 4s ease-in-out infinite}
-.orb-lamp{animation:lamp 2.4s ease-in-out infinite}
-@keyframes orbglow{50%{opacity:.6;transform:scale(.92)}}
-.orb-ring{position:absolute;left:4%;width:92%;top:50%;height:240px;transform:translateY(-30%);overflow:visible;z-index:0;pointer-events:none}
-.orb-ring ellipse{fill:none;stroke:rgba(242,169,0,.18);stroke-width:1.5;vector-effect:non-scaling-stroke}
-.orb-ring .r2{stroke:rgba(242,169,0,.7);stroke-dasharray:60 1400;animation:orbdash 9s linear infinite}
-@keyframes orbdash{to{stroke-dashoffset:-1460}}
-.orb-card{position:absolute;left:50%;top:50%;width:380px;margin:0;will-change:transform,opacity;transition:border-color .3s,background .3s}
-.orb-card.big .stat span{font-size:40px}
-.orbit .orb-card{background:linear-gradient(180deg,#131D37,#0E1730);box-shadow:0 30px 70px rgba(0,0,0,.45)}
-.orbit .orb-card.big{background:linear-gradient(135deg,#2A2716,#131D37 55%,#0E1730)}
-.orbit.flat .orb-card{box-shadow:none}
-.orb-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:8px}
-.orb-btn{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:18px;cursor:pointer;transition:.2s}
-.orb-btn:hover{border-color:var(--amber);color:var(--amber)}
-.orb-dots{display:flex;gap:10px}
-.orb-dots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.2);cursor:pointer;transition:.3s}
-.orb-dots button.on{background:var(--amber);width:28px;border-radius:6px}
-/* telas menores: torre em cima e cards deslizando de lado */
-.orbit.flat{height:auto;perspective:none;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:250px 4px 12px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.orbit.flat::-webkit-scrollbar{display:none}
-.orbit.flat .orb-tower{top:0;width:200px;height:200px;transform:translateX(-50%)}
-.orbit.flat .orb-ring{display:none}
-.orbit.flat .orb-card{position:relative;left:auto;top:auto;flex:0 0 86%;scroll-snap-align:center;transform:none!important;opacity:1!important;filter:none!important}
-@media (prefers-reduced-motion:reduce){.b-row:not(.h){opacity:1}*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-
-@media (max-width:960px){
-  .hero-grid,.about{grid-template-columns:1fr}
-  .grid3,.grid4{grid-template-columns:1fr 1fr}
-  .steps{grid-template-columns:1fr 1fr;row-gap:40px}
-  .steps::before{display:none}
-  .links a:not(.btn){display:none}
-  .about .photo{max-width:360px}
-}
-@media (max-width:640px){
-  section{padding:44px 0}
-  .hero{padding:64px 0 44px}
-  .grid3,.grid2,.grid4,.steps,.creds{grid-template-columns:1fr}
-  .final{padding:52px 22px}
-  .brand{font-size:19px}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Andon Sigma — Sites, automações e agentes de IA | Curitiba</title>
+  <meta name="description" content="Sites, automações, agentes de IA, criação de conteúdo e sistemas sob medida para a sua empresa rodar sem depender só de você. Curitiba e todo o Brasil.">
+  <meta name="theme-color" content="#0B231C">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-<div class="scroll-rail"><div class="scroll-fill"></div><div class="scroll-dot"></div></div>
-<div class="bg-grid"></div>
 
-<header>
-  <div class="wrap nav">
-    <a href="#topo" class="brand" aria-label="Andon Sigma">
-      <svg viewBox="0 0 100 100" width="36" height="36" aria-hidden="true"><rect x="36" y="6" width="28" height="5" rx="2.5" fill="#E8ECF4"/><g class="lamp"><rect x="31" y="14" width="38" height="26" rx="6" fill="#F2A900"/><text x="50" y="34.5" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="25" font-weight="700" fill="#14213D">σ</text></g><rect x="33" y="44" width="34" height="15" rx="4" fill="none" stroke="#E8ECF4" stroke-width="3.5"/><rect x="33" y="63" width="34" height="15" rx="4" fill="none" stroke="#E8ECF4" stroke-width="3.5"/><rect x="46.5" y="80" width="7" height="9" fill="#E8ECF4"/><rect x="34" y="89" width="32" height="5" rx="2.5" fill="#E8ECF4"/></svg>
-      Andon&nbsp;<span>Sigma</span>
-    </a>
-    <nav class="links">
-      <a href="#para-quem">Para quem</a>
-      <a href="#servicos">Serviços</a>
-      <a href="#cases">Resultados</a>
-      <a href="#como">Como funciona</a>
-      <a href="#sobre">Sobre</a>
-      <a href="https://wa.me/5541920011012?text=Ol%C3%A1%2C%20Andon%20Sigma!%20Vi%20o%20site%20e%20quero%20automatizar%20um%20processo." target="_blank" rel="noopener" class="btn btn-amber">Conversar</a>
-    </nav>
+  <!-- FUNDO ANIMADO (base: Aura Electric, recolorido para a paleta Andon) -->
+  <div class="aura" aria-hidden="true">
+    <div class="aura__glow-base"></div>
+    <div class="aura__glow-core"></div>
+    <div class="aura__dots"></div>
+    <div class="aura__cols">
+      <div><span class="beam beam--gold" style="height:18rem"></span></div>
+      <div><span class="beam beam--light" style="height:24rem;animation-delay:1.5s;animation-duration:5s"></span></div>
+      <div><span class="beam beam--bronze" style="height:15rem;animation-delay:3s"></span></div>
+      <div><span class="beam beam--light" style="height:27rem;animation-delay:.5s;animation-duration:6s"></span></div>
+      <div><span class="beam beam--gold" style="height:20rem;animation-delay:4.5s"></span></div>
+    </div>
+    <div class="aura__particles" id="auraParticles"></div>
   </div>
-</header>
 
-<main id="topo">
-<!-- HERO -->
-<section class="hero">
-  <canvas class="hero-net" aria-hidden="true"></canvas>
-  <div class="glow" style="width:520px;height:520px;background:rgba(242,169,0,.18);top:-120px;right:-80px"></div>
-  <div class="glow" style="width:480px;height:480px;background:rgba(56,97,190,.25);bottom:-160px;left:-160px"></div>
-  <div class="wrap hero-grid">
-    <div class="reveal">
-      <span class="kicker">Automação de Processos e Sistemas de Gestão</span>
-      <h1>Processos que <span class="grad">rodam sozinhos.</span></h1>
-      <p class="lead">A Andon Sigma automatiza tarefas manuais e repetitivas de empresas de todos os tamanhos, da planilha ao atendimento, para a sua equipe gastar tempo com o que importa. Antes de automatizar, melhora o processo com Lean Six Sigma. Onde faz sentido, aplica IA.</p>
-      <div class="cta">
-        <a href="https://wa.me/5541920011012?text=Ol%C3%A1%2C%20Andon%20Sigma!%20Vi%20o%20site%20e%20quero%20automatizar%20um%20processo." target="_blank" rel="noopener" class="btn btn-amber">Quero automatizar um processo
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <a href="#cases" class="btn btn-ghost">Ver o que já foi feito</a>
-      </div>
-      <div class="tags">
-        <span class="tag">Agendamento online</span><span class="tag">Lean Six Sigma</span><span class="tag">Sistemas web</span><span class="tag">Power BI</span><span class="tag">Agentes de IA</span><span class="tag">APIs</span><span class="tag">Limpeza de dados</span><span class="tag">Python</span>
-      </div>
-    </div>
-
-    <div class="console reveal" aria-hidden="true">
-      <div class="console-top"><span class="dot a"></span><span class="dot"></span><span class="dot"></span>&nbsp; fluxo-automatizado<span class="status"><i></i>rodando</span></div>
-      <div class="flow">
-        <svg viewBox="0 0 400 120">
-          <path id="p1" class="path" d="M60 60 H160"/>
-          <path id="p2" class="path" d="M200 60 H300"/>
-          <g font-family="JetBrains Mono, monospace" font-size="10" fill="#93A0B8" text-anchor="middle">
-            <rect x="20" y="34" width="60" height="52" rx="12" fill="#14213D" stroke="rgba(255,255,255,.15)"/>
-            <path d="M38 48h24M38 56h24M38 64h24M38 72h16" stroke="#3DDC97" stroke-width="2.5" stroke-linecap="round"/>
-            <text x="50" y="106">planilha</text>
-            <rect x="160" y="30" width="80" height="60" rx="14" fill="#F2A900"/>
-            <text x="200" y="68" font-family="Space Grotesk" font-size="24" font-weight="700" fill="#14213D">σ</text>
-            <text x="200" y="106">automação</text>
-            <rect x="320" y="34" width="60" height="52" rx="12" fill="#14213D" stroke="rgba(255,255,255,.15)"/>
-            <rect x="334" y="62" width="7" height="14" rx="1.5" fill="#F2A900"/><rect x="346" y="54" width="7" height="22" rx="1.5" fill="#F2A900"/><rect x="358" y="46" width="7" height="30" rx="1.5" fill="#FFC94D"/>
-            <text x="350" y="106">sistema</text>
-          </g>
-          <circle r="4" class="pulse"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
-          <circle r="4" class="pulse"><animateMotion dur="1.6s" begin=".8s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
-        </svg>
-      </div>
-      <div class="log" id="log"></div>
-    </div>
-  </div>
-</section>
-
-<!-- DORES -->
-<section>
-  <div class="wrap">
-    <div class="head reveal">
-      <span class="kicker">Soa familiar?</span>
-      <h2>Sua equipe trabalha para a planilha, quando deveria ser o contrário.</h2>
-    </div>
-    <div class="grid3">
-      <div class="card pain reveal"><span class="num">01 /</span><h3>Planilhas por todo lado</h3><p>Cada setor com a sua versão, fórmulas que quebram e ninguém sabe qual é o número certo.</p></div>
-      <div class="card pain reveal"><span class="num">02 /</span><h3>Tarefas que se repetem</h3><p>Ler e-mail, lançar no sistema, montar relatório, cobrar prazo. Toda semana, na mão.</p></div>
-      <div class="card pain reveal"><span class="num">03 /</span><h3>Processo que só existe na cabeça</h3><p>Quando a pessoa sai de férias, o fluxo para. Não há sistema, só costume.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- PARA QUEM -->
-<section id="para-quem">
-  <div class="wrap">
-    <div class="head reveal">
-      <span class="kicker">Para quem é</span>
-      <h2>Se tem tarefa repetida, tem o que automatizar.</h2>
-    </div>
-    <div class="seg-list">
-      <div class="seg reveal"><span class="seg-n">01</span><div class="seg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/></svg></div><div class="seg-who"><h3>Clínicas, salões e consultórios</h3><p>Agenda marcada pelo WhatsApp, cliente que falta e horas respondendo mensagem.</p></div><div class="seg-sol"><span class="seg-lbl">A Andon resolve com</span><div class="seg-pills"><span class="seg-pill">agendamento online</span><span class="seg-pill">lembretes</span><span class="seg-pill">atendimento automático</span></div></div></div>
-      <div class="seg reveal"><span class="seg-n">02</span><div class="seg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9h18v11H3zM9 20v-6h6v6"/></svg></div><div class="seg-who"><h3>Comércio e escritórios</h3><p>Estoque, financeiro e vendas controlados em planilha, com relatório montado na mão todo mês.</p></div><div class="seg-sol"><span class="seg-lbl">A Andon resolve com</span><div class="seg-pills"><span class="seg-pill">planilhas automáticas</span><span class="seg-pill">relatórios</span><span class="seg-pill">painéis de vendas</span></div></div></div>
-      <div class="seg reveal"><span class="seg-n">03</span><div class="seg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l6 4V10l6 4V5h6v16zM3 21h18"/></svg></div><div class="seg-who"><h3>Indústrias</h3><p>Qualidade, reclamações, 8D e indicadores espalhados em planilhas e e-mails.</p></div><div class="seg-sol"><span class="seg-lbl">A Andon resolve com</span><div class="seg-pills"><span class="seg-pill">sistemas de gestão</span><span class="seg-pill">painéis de qualidade</span><span class="seg-pill">Lean Six Sigma</span></div></div></div>
-      <div class="seg reveal"><span class="seg-n">04</span><div class="seg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="14" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/></svg></div><div class="seg-who"><h3>Qualquer empresa</h3><p>E-mails, documentos e pedidos que alguém precisa ler e lançar no sistema todo dia.</p></div><div class="seg-sol"><span class="seg-lbl">A Andon resolve com</span><div class="seg-pills"><span class="seg-pill">agentes de IA</span><span class="seg-pill">integração entre sistemas</span></div></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- BENEFÍCIOS -->
-<section>
-  <div class="wrap">
-    <div class="head reveal">
-      <span class="kicker">O que muda quando o processo roda sozinho</span>
-      <h2>Menos tempo na planilha, mais tempo decidindo.</h2>
-    </div>
-    <div class="grid4">
-      <div class="card benefit reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></div><div class="big">Horas de volta</div><p>O que a equipe copiava, colava e conferia toda semana passa a acontecer sozinho.</p></div>
-      <div class="card benefit reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div><div class="big">Menos erro</div><p>Sem redigitação, some o número trocado, a linha esquecida e a fórmula quebrada.</p></div>
-      <div class="card benefit reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><div class="big">Um número só</div><p>Todo mundo olha o mesmo dado, atualizado sozinho, e decide com fato, não com achismo.</p></div>
-      <div class="card benefit reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg></div><div class="big">Processo que não para</div><p>O fluxo fica no sistema, não na cabeça de alguém. Férias e trocas de equipe deixam de travar o trabalho.</p></div>
-    </div>
-    <div class="inline-cta reveal"><p>Reconheceu alguma dessas dores na sua empresa?</p><a class="btn btn-wa" href="https://wa.me/5541920011012?text=Ol%C3%A1%2C%20Andon%20Sigma!%20Vi%20o%20site%20e%20quero%20automatizar%20um%20processo." target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>Conversar no WhatsApp</a></div>
-  </div>
-</section>
-
-<!-- SERVIÇOS -->
-<section id="servicos">
-  <div class="glow" style="width:500px;height:500px;background:rgba(242,169,0,.08);top:10%;left:-200px"></div>
-  <div class="wrap">
-    <div class="head reveal">
-      <span class="kicker">Serviços</span>
-      <h2>Do processo bagunçado ao trabalho que roda sozinho.</h2>
-    </div>
-    <div class="bento">
-      <div class="card reveal b-big"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM4 10h16M10 4v16"/></svg></div><h3>Automação de processos e planilhas</h3><p>O que hoje é feito à mão em planilha vira fluxo automático: importação, cálculo, conferência e envio, sem copiar e colar.</p><div class="b-viz" aria-hidden="true"><div class="b-row h"><span>Loja</span><span>Vendas</span><span>Status</span></div><div class="b-row"><span>Centro</span><span>12.480</span><span class="ok">✓ enviado</span></div><div class="b-row"><span>Norte</span><span>9.315</span><span class="ok">✓ enviado</span></div><div class="b-row"><span>Sul</span><span>14.020</span><span class="ok">✓ enviado</span></div><div class="b-row"><span>Oeste</span><span>11.240</span><span class="ok">✓ enviado</span></div><div class="b-row"><span>Online</span><span>18.630</span><span class="ok">✓ enviado</span></div><div class="b-run"><i></i>rodando sozinho · todo dia às 8h</div></div><div class="meta">→ resultado em semanas</div></div>
-      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M7 9l3 2-3 2M13 13h4"/></svg></div><h3>Sistemas de gestão do zero</h3><p>Sistemas web sob medida para qualquer processo: estoque, financeiro, compras, atendimento, qualidade, manutenção, projetos. Do jeito que a sua empresa trabalha.</p><div class="meta">→ sob medida + suporte mensal</div></div>
-      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H15a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h6.5"/></svg></div><h3>Melhoria de processos</h3><p>Mapeamento e redesenho de fluxos com Lean Six Sigma antes de automatizar. Automatizar processo ruim só deixa o erro mais rápido.</p><div class="meta">→ diagnóstico ou projeto completo</div></div>
-      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Painéis e indicadores</h3><p>Power BI com os números que importam, atualizados sozinhos, para decidir com dado e não com achismo.</p><div class="meta">→ entrega em 3 a 4 semanas</div></div>
-      <div class="card reveal b-accent"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="14" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6M2 13h3M19 13h3"/></svg></div><h3>Automação com IA</h3><p>Quando a tarefa exige ler e entender, como e-mails, documentos e pedidos, um agente de IA faz o trabalho e separa para você só o que precisa de decisão.</p><div class="meta">→ rotinas que rodam sozinhas</div></div>
-      <div class="card reveal b-wide"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3 3 0 0 1 0 7M21 20c0-2.6-1.6-4.8-4-5.7"/></svg></div><h3>IA na prática para equipes</h3><p>Workshop para a equipe usar IA no dia a dia com segurança, com os casos e documentos da própria empresa.</p><div class="b-chips"><span>Prompts para o dia a dia</span><span>Casos da própria empresa</span><span>Segurança dos dados</span><span>Prática com a equipe</span></div><div class="meta">→ 3 a 4 horas</div></div>
-      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></div><h3>Agendamento e atendimento automático</h3><p>Seu cliente marca o horário sozinho, pelo site ou pelo Instagram, a qualquer hora, e recebe lembrete automático. Menos mensagem para responder e menos falta.</p><div class="meta">→ pronto em poucos dias</div></div>
-      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 13h6M7 16h4"/></svg></div><h3>Sites e páginas de venda</h3><p>Sites e landing pages rápidos, bonitos no celular e ligados ao seu WhatsApp e à sua agenda.</p><div class="meta">→ entrega em 1 a 2 semanas</div></div>
-    </div>
-    <div class="inline-cta reveal"><p>Não sabe por onde começar? Conte qual tarefa mais toma tempo hoje.</p><a class="btn btn-wa" href="https://wa.me/5541920011012?text=Ol%C3%A1%2C%20Andon%20Sigma!%20Vi%20o%20site%20e%20quero%20automatizar%20um%20processo." target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>Falar com a Andon Sigma</a></div>
-  </div>
-</section>
-
-<!-- CATÁLOGO -->
-<section id="catalogo">
-  <div class="wrap">
-    <div class="head reveal">
-      <span class="kicker">Tudo o que já entregamos</span>
-      <h2>Catálogo completo.</h2>
-      <p>Além dos serviços principais, a Andon Sigma também atende demandas pontuais. Abra uma área para ver o que entra nela.</p>
-    </div>
-    <div class="cats reveal">
-      <details class="cat" open><summary><span class="cat-n">01</span><span class="cat-t">Automação de processos e planilhas</span><span class="cat-c">3 serviços</span><span class="cat-x" aria-hidden="true"></span></summary><ul><li>Planilhas automatizadas em Excel (Macros e VBA) e Google Sheets (Apps Script)</li><li>Importação, cálculo, conferência e envio de dados sem copiar e colar</li><li>Formulários e checklists digitais no lugar do papel</li></ul></details>
-      <details class="cat"><summary><span class="cat-n">02</span><span class="cat-t">Dados e indicadores na indústria</span><span class="cat-c">3 serviços</span><span class="cat-x" aria-hidden="true"></span></summary><ul><li>Indicadores de qualidade, produção e custos usados na gestão do dia a dia: PPM, refugo, entregas no prazo, custo da não qualidade</li><li>Dashboards em Power BI que se atualizam sozinhos, com metas, filtros e Pareto</li><li>Análise de dados com Python e ferramentas da qualidade (CEP, Pareto, causa raiz) para decidir com fato</li></ul></details>
-      <details class="cat"><summary><span class="cat-n">03</span><span class="cat-t">Sistemas, automações e integrações</span><span class="cat-c">3 serviços</span><span class="cat-x" aria-hidden="true"></span></summary><ul><li>Sistemas web sob medida: qualidade, compras, estoque, manutenção, atendimento, CRM</li><li>Integrações por API e webhooks, extração de dados de PDFs e sites</li><li>Correções e melhorias em sistemas que já estão no ar</li></ul></details>
-      <details class="cat"><summary><span class="cat-n">04</span><span class="cat-t">Agentes de IA e chatbots</span><span class="cat-c">3 serviços</span><span class="cat-x" aria-hidden="true"></span></summary><ul><li>Agentes de IA que leem e-mails, documentos e pedidos e registram tudo no sistema</li><li>Chatbots para WhatsApp e Instagram com atendimento, agendamento e lembretes</li><li>IA que responde com base nos documentos da empresa (RAG), com aprovação humana</li></ul></details>
-      <details class="cat"><summary><span class="cat-n">05</span><span class="cat-t">Sites, landing pages e lojas virtuais</span><span class="cat-c">4 serviços</span><span class="cat-x" aria-hidden="true"></span></summary><ul><li>Sites e landing pages em WordPress/Elementor ou em código, responsivos e publicados</li><li>Lojas na Nuvemshop e na Shopee, páginas de venda na Hotmart</li><li>Google Tag Manager, Meta Pixel e eventos de conversão</li><li>Repaginação, correções e SEO de sites existentes</li></ul></details>
-      <details class="cat"><summary><span class="cat-n">06</span><span class="cat-t">Aplicativos</span><span class="cat-c">2 serviços</span><span class="cat-x" aria-hidden="true"></span></summary><ul><li>Publicação e atualização de apps na App Store e no Google Play</li><li>Correções, novas telas e funções em apps existentes</li></ul></details>
-      <details class="cat"><summary><span class="cat-n">07</span><span class="cat-t">Google Ads e marketplaces</span><span class="cat-c">3 serviços</span><span class="cat-x" aria-hidden="true"></span></summary><ul><li>Estruturação e otimização de campanhas no Google Ads</li><li>Cadastro e otimização de anúncios no Mercado Livre e na Shopee</li><li>Otimização de perfil no LinkedIn</li></ul></details>
-      <details class="cat"><summary><span class="cat-n">08</span><span class="cat-t">Apresentações, e-books e design</span><span class="cat-c">3 serviços</span><span class="cat-x" aria-hidden="true"></span></summary><ul><li>Apresentações corporativas, pitch decks e slides acadêmicos</li><li>Diagramação de e-books, revistas, portfólios em PDF e cardápios</li><li>Logotipos, identidade visual, rótulos e criativos para redes sociais</li></ul></details>
-    </div>
-  </div>
-</section>
-
-<!-- TECNOLOGIAS -->
-<section id="tecnologias">
-  <div class="wrap">
-    <div class="head reveal">
-      <span class="kicker">Tecnologias e ferramentas</span>
-      <h2>Do dado bagunçado ao sistema inteligente.</h2>
-      <p>A Andon Sigma combina engenharia de dados, desenvolvimento de sistemas e inteligência artificial com o rigor do Lean Six Sigma. Escolha uma área para ver o que entra em cada projeto.</p>
-    </div>
-    <div class="tabs reveal" role="tablist" aria-label="Áreas técnicas">
-      <button class="tab-btn" role="tab" aria-selected="true" data-tab="dados">Dados e limpeza</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="sistemas">Sistemas e integrações</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="ia">Inteligência Artificial</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="bi">Indicadores e processos</button>
-    </div>
-    <div class="card reveal" style="padding:32px">
-      <div class="tab-panel active" id="tab-dados" role="tabpanel">
-        <div><h3>Dados confiáveis antes de qualquer automação</h3><p>Planilhas de vários setores raramente conversam. A Andon Sigma limpa, padroniza e une essas bases para que o número seja o mesmo para todo mundo.</p>
-        <ul><li>Remoção de duplicados e linhas vazias</li><li>Padronização de nomes, códigos, datas e valores</li><li>Validação de regras e alerta de inconsistências</li><li>Rotinas de importação (ETL) que rodam sozinhas</li></ul></div>
-        <div class="tools"><span class="tool">Python</span><span class="tool">Pandas</span><span class="tool">Power Query</span><span class="tool">SQL</span><span class="tool">Excel avançado</span><span class="tool">ETL</span><span class="tool">Expressões regulares</span><span class="tool">Validação de dados</span><span class="tool">Deduplicação</span><span class="tool">Ciência de Dados</span></div>
-      </div>
-      <div class="tab-panel" id="tab-sistemas" role="tabpanel">
-        <div><h3>Sistemas web sob medida e integrados</h3><p>Em vez de mais uma planilha, um sistema com login, histórico e regras do seu processo, acessível do computador ou do celular.</p>
-        <ul><li>Cadastros, fluxos de aprovação e prazos com alerta</li><li>Checklists e formulários digitais</li><li>Integração com e-mail, planilhas e outros sistemas</li><li>Banco de dados em nuvem com acesso controlado</li></ul></div>
-        <div class="tools"><span class="tool">JavaScript</span><span class="tool">HTML e CSS</span><span class="tool">Firebase</span><span class="tool">Banco de dados em nuvem</span><span class="tool">APIs REST</span><span class="tool">Webhooks</span><span class="tool">Integração de e-mail</span><span class="tool">GitHub</span><span class="tool">Autenticação de usuários</span></div>
-      </div>
-      <div class="tab-panel" id="tab-ia" role="tabpanel">
-        <div><h3>IA aplicada, com segurança e controle</h3><p>Especialização em engenharia de IA para colocar agentes para trabalhar no que exige ler e entender, sempre com uma pessoa aprovando o que importa.</p>
-        <ul><li>Agentes que leem e-mails e registram no sistema</li><li>Extração de dados de PDFs, notas e documentos</li><li>IA que responde com base nos documentos da empresa (RAG)</li><li>Governança: acesso mínimo, registro e revisão humana</li></ul></div>
-        <div class="tools"><span class="tool">Claude</span><span class="tool">LLMs</span><span class="tool">Agentes de IA</span><span class="tool">RAG</span><span class="tool">Engenharia de prompts</span><span class="tool">Extração de documentos</span><span class="tool">Classificação automática</span><span class="tool">Avaliação de IA</span><span class="tool">Segurança de IA</span></div>
-      </div>
-      <div class="tab-panel" id="tab-bi" role="tabpanel">
-        <div><h3>Indicadores que mostram o problema na hora</h3><p>Painéis que se atualizam sozinhos e métodos que atacam a causa, não o sintoma.</p>
-        <ul><li>Painéis de qualidade, produção, comercial e financeiro</li><li>Modelagem de dados e medidas sob medida</li><li>Projetos DMAIC com ganho medido</li><li>Controle estatístico de processo</li></ul></div>
-        <div class="tools"><span class="tool">Power BI</span><span class="tool">DAX</span><span class="tool">Modelo estrela</span><span class="tool">Lean Six Sigma</span><span class="tool">DMAIC</span><span class="tool">CEP e Cpk</span><span class="tool">Pareto</span><span class="tool">8D</span><span class="tool">Mapeamento de fluxo</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- DEMO LIMPEZA -->
-<section>
-  <div class="wrap">
-    <div class="head reveal">
-      <span class="kicker">Veja na prática</span>
-      <h2>Limpeza de dados em segundos.</h2>
-      <p>Um exemplo ilustrativo do que acontece com uma planilha real: nomes escritos de jeitos diferentes, datas misturadas, valores sem padrão e linhas repetidas.</p>
-    </div>
-    <div class="clean reveal">
-      <div class="clean-top"><span class="mono">reclamacoes_clientes.xlsx · exemplo</span>
-        <button class="btn btn-amber" id="btnClean" type="button" style="height:42px">Limpar dados</button></div>
-      <div class="clean-body">
-        <div style="overflow-x:auto"><table id="cleanTable"><thead><tr><th>Cliente</th><th>Data</th><th>Valor</th><th>Situação</th></tr></thead><tbody></tbody></table></div>
-        <div class="clean-log" id="cleanLog"><div>aguardando execução...</div>
-          <div class="score"><div><b id="scBefore">62%</b><span>dados válidos</span></div></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CASES -->
-<section id="cases">
-  <div class="wrap">
-    <div class="head reveal">
-      <span class="kicker">O que já foi feito</span>
-      <h2>Sistemas e automações que já rodam no dia a dia de uma indústria.</h2>
-    </div>
-    <div class="orbit reveal" aria-roledescription="carrossel" aria-label="Resultados">
-      <svg class="orb-ring" viewBox="0 0 1000 240" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="500" cy="120" rx="490" ry="110"/><ellipse class="r2" cx="500" cy="120" rx="490" ry="110"/></svg>
-      <div class="orb-tower" aria-hidden="true"><div class="orb-glow"></div><svg viewBox="0 0 100 100"><rect x="36" y="6" width="28" height="5" rx="2.5" fill="#E8ECF4"/><g class="orb-lamp"><rect x="31" y="14" width="38" height="26" rx="6" fill="#F2A900"/><text x="50" y="34.5" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="25" font-weight="700" fill="#0A1224">σ</text></g><rect x="33" y="44" width="34" height="15" rx="4" fill="rgba(61,220,151,.9)"/><rect x="33" y="63" width="34" height="15" rx="4" fill="rgba(232,236,244,.85)"/><rect x="46.5" y="80" width="7" height="9" fill="#E8ECF4"/><rect x="34" y="89" width="32" height="5" rx="2.5" fill="#E8ECF4"/></svg></div>
-      <div class="card case orb-card"><span class="label">sistema de gestão</span><h3>Portal de gestão da qualidade</h3><p>Sistema web criado do zero para substituir planilhas de controle de reclamações de clientes.</p>
-        <ul><li>Registro de não conformidades por cliente, com tratativa e 8D integrado</li><li>Custo da não qualidade e controle de notas de terceiros</li><li>Fluxo de devolução com etapas e responsáveis</li><li>Visão geral com indicadores na página inicial</li></ul></div>
-      <div class="card case orb-card"><span class="label">agente de IA</span><h3>Agente que lê e-mails e atualiza o sistema</h3><p>Uma rotina de IA lê as reclamações que chegam dos clientes por e-mail e as registra no portal sozinha.</p>
-        <ul><li>Reclamações viram registros no sistema sem digitação</li><li>Números internos preenchidos automaticamente</li><li>Acesso ao e-mail só para leitura, com segurança</li><li>A equipe só confere e decide</li></ul></div>
-      <div class="card case orb-card"><span class="label">digitalização</span><h3>Checklist digital de inspeção</h3><p>Checklist em papel substituído por formulário digital, com histórico e dados prontos para análise.</p>
-        <ul><li>Fim do papel e da redigitação</li><li>Histórico pesquisável por item e data</li><li>Base para indicadores de qualidade</li></ul></div>
-      <div class="card case big orb-card"><span class="label">lean six sigma</span><h3>Projetos Master Black Belt</h3><p>Programa de melhoria com três frentes, qualidade, logística e produção, pelo método DMAIC, com a fundadora da Andon Sigma à frente da qualidade.</p>
-        <div class="stat"><span class="grad">≈ R$ 1,9 mi</span></div><p class="mono" style="font-size:12.5px;margin-top:2px">em redução de custos no programa</p>
-        <ul><li>Liderança da frente de qualidade</li><li>Método DMAIC do diagnóstico ao controle</li></ul></div>
-    </div>
-    <div class="orb-nav"><button class="orb-btn" data-d="-1" aria-label="Resultado anterior">&#8592;</button><div class="orb-dots"></div><button class="orb-btn" data-d="1" aria-label="Próximo resultado">&#8594;</button></div>
-    </div>
-  </div>
-</section>
-
-<!-- POR QUE ANDON SIGMA -->
-<section id="nome">
-  <div class="wrap name-grid">
-    <div class="name-tower reveal" aria-hidden="true">
-      <svg viewBox="0 0 100 100" width="200" height="200"><rect x="36" y="6" width="28" height="5" rx="2.5" fill="#E8ECF4"/><g class="lamp"><rect x="31" y="14" width="38" height="26" rx="6" fill="#F2A900"/><text x="50" y="34.5" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="25" font-weight="700" fill="#14213D">σ</text></g><rect x="33" y="44" width="34" height="15" rx="4" fill="none" stroke="#E8ECF4" stroke-width="3.5"/><rect x="33" y="63" width="34" height="15" rx="4" fill="none" stroke="#E8ECF4" stroke-width="3.5"/><rect x="46.5" y="80" width="7" height="9" fill="#E8ECF4"/><rect x="34" y="89" width="32" height="5" rx="2.5" fill="#E8ECF4"/></svg>
-    </div>
-    <div class="reveal">
-      <span class="kicker">Por que Andon Sigma</span>
-      <h2 style="font-size:clamp(30px,4vw,44px);margin-top:16px">Mostrar o problema na hora. Resolver na causa.</h2>
-      <div class="name-row">
-        <div class="card"><span class="label mono" style="color:var(--amber);font-size:12px">ANDON</span><h3>A luz que avisa</h3><p>Na fábrica, o andon é a torre de luz que acende quando algo sai do normal. Ninguém precisa adivinhar onde está o problema.</p></div>
-        <div class="card"><span class="label mono" style="color:var(--amber);font-size:12px">SIGMA</span><h3>O método que corrige</h3><p>Sigma vem do Six Sigma, o método para reduzir erro e variação atacando a causa, não o sintoma.</p></div>
-      </div>
-      <p style="color:#C9D1E0;font-size:17px;margin:24px 0 0">A Andon Sigma leva essa lógica para o escritório: seus processos ficam visíveis, automáticos e com alerta quando algo foge do padrão.</p>
-    </div>
-  </div>
-</section>
-
-<!-- COMO FUNCIONA -->
-<section id="como">
-  <div class="wrap">
-    <div class="head reveal">
-      <span class="kicker">Como funciona</span>
-      <h2>Primeiro o processo, depois a tecnologia.</h2>
-    </div>
-    <div class="steps">
-      <div class="step reveal"><div class="n">01</div><h3>Conversa de 20 minutos</h3><p>Você conta qual tarefa ou planilha mais consome tempo da equipe.</p></div>
-      <div class="step reveal"><div class="n">02</div><h3>Mapeamento e melhoria</h3><p>A Andon Sigma desenha o fluxo atual, elimina o desperdício e define o que automatizar.</p></div>
-      <div class="step reveal"><div class="n">03</div><h3>Construção</h3><p>Sistema, automação ou agente construído com os seus dados, com entregas para você validar.</p></div>
-      <div class="step reveal"><div class="n">04</div><h3>Funcionando e com suporte</h3><p>A equipe é treinada e a Andon Sigma acompanha os primeiros meses.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- SOBRE -->
-<section id="sobre">
-  <div class="glow" style="width:520px;height:520px;background:rgba(56,97,190,.2);top:0;right:-200px"></div>
-  <div class="wrap about">
-    <div class="photo reveal"><img src="debora-cristina.jpg" alt="Débora Cristina, fundadora da Andon Sigma"><span class="badge">Débora Cristina · fundadora</span></div>
-    <div class="reveal">
-      <span class="kicker">Quem lidera a Andon Sigma</span>
-      <h2 style="font-size:clamp(32px,4vw,46px);margin:16px 0 24px">Débora Cristina</h2>
-      <p>Fundadora da Andon Sigma, Débora é engenheira mecânica e passou os últimos anos dentro da indústria, primeiro projetando dispositivos e depois liderando a qualidade no atendimento direto a grandes clientes. Foi ali que começou a trocar planilhas por sistemas e tarefas manuais por automações.</p>
-      <p>A Andon Sigma junta três coisas que raramente andam juntas: o método Lean Six Sigma para melhorar o processo, sistemas e automações para ele rodar sozinho, e dados para medir o resultado.</p>
-      <div class="chips">
-        <span class="chip">Mapeamento e redesenho de processos</span><span class="chip">Automação de planilhas e rotinas</span><span class="chip">Sistemas web sob medida</span><span class="chip">Integração entre sistemas e APIs</span><span class="chip">Power BI e indicadores</span><span class="chip">Agentes de IA com aprovação humana</span><span class="chip">IA que consulta documentos (RAG)</span><span class="chip">Segurança e governança de IA</span>
-      </div>
-      <div class="creds">
-        <div class="cred"><b>Engenheira mecânica</b><span>Cerca de 5 anos na indústria, entre projeto e qualidade</span></div>
-        <div class="cred"><b>Master Black Belt</b><span>Líder da frente de qualidade em um programa de cerca de R$ 1,9 milhão em redução de custos</span></div>
-        <div class="cred"><b>Pós em Ciência de Dados</b><span>Power BI, Python e análise de dados</span></div>
-        <div class="cred"><b>MBA em Gestão da Qualidade</b><span>FM2S, concluído</span></div>
-        <div class="cred"><b>Pós em Engenharia de IA</b><span>Coders University, em andamento, com projetos práticos</span></div>
-        <div class="cred"><b>Claude Academy</b><span>Formação concluída em IA aplicada com Claude</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTATO -->
-<section id="contato">
-  <div class="wrap">
-    <div class="final reveal">
-      <span class="kicker">Vamos conversar</span>
-      <h2>Qual processo você gostaria que rodasse sozinho?</h2>
-      <p>Conte em 20 minutos, por vídeo e sem compromisso. A Andon Sigma avalia o que dá para automatizar e quanto tempo sua equipe ganharia.</p>
-      <div class="cta">
-        <a class="btn btn-amber" href="https://wa.me/5541920011012?text=Ol%C3%A1%2C%20Andon%20Sigma!%20Vi%20o%20site%20e%20quero%20automatizar%20um%20processo." target="_blank" rel="noopener">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>
-          WhatsApp (41) 92001-1012</a>
-        <a class="btn btn-ghost" href="mailto:contato@andonsigma.com.br">contato@andonsigma.com.br</a>
-      </div>
-    </div>
-  </div>
-</section>
-</main>
-
-<a class="wa-float" href="https://wa.me/5541920011012?text=Ol%C3%A1%2C%20Andon%20Sigma!%20Vi%20o%20site%20e%20quero%20automatizar%20um%20processo." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg><span>Fale com a gente</span></a>
-
-<footer>
-  <div class="wrap">
-    <div class="ft-grid">
-      <div class="ft-brand">
-        <span class="brand">σ&nbsp;Andon&nbsp;<span>Sigma</span></span>
-        <p class="ft-tag">Antes de automatizar, a gente melhora o processo.</p>
-        <p class="ft-loc mono">Curitiba (PR) e atendimento remoto em todo o Brasil</p>
-      </div>
-      <nav class="ft-nav" aria-label="Rodapé">
-        <p class="ft-h">Navegação</p>
-        <a href="#para-quem">Para quem</a>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a href="#topo" class="topbar__logo" aria-label="Andon Sigma, início">
+        <img src="assets/images/logo-escuro.svg" alt="Andon Sigma" width="131" height="56">
+      </a>
+      <nav class="topbar__nav" aria-label="Principal">
+        <a href="#dores">Problemas</a>
         <a href="#servicos">Serviços</a>
-        <a href="#cases">Resultados</a>
-        <a href="#como">Como funciona</a>
+        <a href="#resultados">Resultados</a>
         <a href="#sobre">Sobre</a>
-        <a href="#contato">Diagnóstico gratuito</a>
       </nav>
-      <div>
-        <p class="ft-h">Redes sociais</p>
-        <!-- Para mostrar um botão, coloque o link entre as aspas de href. Sem link, o botão fica escondido. -->
-        <div class="ft-soc">
-          <a href="" target="_blank" rel="noopener" aria-label="LinkedIn da Andon Sigma"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM10 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05C21.6 9.05 22 11.4 22 14.5V21h-4v-5.7c0-1.36-.03-3.1-1.9-3.1-1.9 0-2.2 1.48-2.2 3V21h-4z"/></svg></a>
-          <a href="" target="_blank" rel="noopener" aria-label="Instagram da Andon Sigma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
-          <a href="https://wa.me/5541920011012?text=Ol%C3%A1%2C%20Andon%20Sigma!%20Vi%20o%20site%20e%20quero%20automatizar%20um%20processo." target="_blank" rel="noopener" aria-label="WhatsApp da Andon Sigma"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .78.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.34.08-.16.04-.3-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.47a.9.9 0 0 0-.66.31c-.23.25-.86.84-.86 2.05s.88 2.38 1 2.54c.12.16 1.73 2.64 4.2 3.7 1.56.67 2.17.73 2.95.62.48-.07 1.46-.6 1.67-1.18.2-.58.2-1.08.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg></a>
-          <a href="mailto:contato@andonsigma.com.br" aria-label="E-mail da Andon Sigma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+      <a class="button button--small" href="https://wa.me/5541920011012?text=Ol%C3%A1%2C%20Andon%20Sigma!%20Vi%20o%20site%20e%20quero%20conversar." target="_blank" rel="noopener">Conversar</a>
+    </div>
+  </header>
+
+  <main id="topo">
+
+    <!-- 1. TOPO — esfera σ (base: IA Interativa) -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__inner">
+        <div class="hero__content">
+          <span class="eyebrow">Sites · Automações · Agentes de IA · Conteúdo</span>
+          <h1 class="hero__title" id="hero-title">
+            Seu trabalho valorizado.
+            <span class="hero__title-accent">Seu tempo de volta.</span>
+          </h1>
+          <p class="hero__lead">
+            Você não abriu uma empresa para responder WhatsApp até meia-noite,
+            postar quando sobra tempo e refazer o mesmo trabalho toda semana.
+            A Andon Sigma cria o site, as automações e os agentes de IA que
+            fazem isso por você.
+          </p>
+          <div class="hero__actions">
+            <a class="button button--primary" href="https://wa.me/5541920011012?text=Ol%C3%A1%2C%20Andon%20Sigma!%20Quero%20meu%20tempo%20de%20volta." target="_blank" rel="noopener">Quero meu tempo de volta</a>
+            <a class="button button--ghost" href="#dores">Ver se é para mim</a>
+          </div>
+        </div>
+
+        <div class="hero__sphere sphere-stage" id="heroSphereStage" aria-hidden="true">
+          <canvas id="heroSphereCanvas"></canvas>
         </div>
       </div>
+      <a class="hero__scroll" href="#dores" aria-label="Rolar para a próxima seção"><span></span></a>
+    </section>
+
+    <!-- 2. IDENTIFICAÇÃO — o cliente marca as dores -->
+    <section class="section pains" id="dores" aria-labelledby="pains-title">
+      <div class="wrap">
+        <div class="section__head reveal-up">
+          <span class="eyebrow">Seja sincero</span>
+          <h2 class="section__title" id="pains-title">QUANTAS DESSAS ACONTECEM NA SUA EMPRESA?</h2>
+          <p class="section__lead">Toque nas que você reconhece.</p>
+        </div>
+
+        <div class="pains__grid" role="group" aria-label="Problemas do dia a dia">
+          <button class="pain reveal-up" type="button" aria-pressed="false"><span class="pain__check" aria-hidden="true"></span><span>Respondo cliente no WhatsApp até tarde da noite e ainda perco venda por demora.</span></button>
+          <button class="pain reveal-up" type="button" aria-pressed="false"><span class="pain__check" aria-hidden="true"></span><span>Meu site é antigo, lento ou nem existe. O cliente procura no Google e acha o concorrente.</span></button>
+          <button class="pain reveal-up" type="button" aria-pressed="false"><span class="pain__check" aria-hidden="true"></span><span>Posto nas redes quando sobra tempo. O Instagram fica parado por semanas.</span></button>
+          <button class="pain reveal-up" type="button" aria-pressed="false"><span class="pain__check" aria-hidden="true"></span><span>Copio informação de um lugar para outro todo dia, na mão.</span></button>
+          <button class="pain reveal-up" type="button" aria-pressed="false"><span class="pain__check" aria-hidden="true"></span><span>Não sei de verdade quanto vendo, gasto e lucro no mês.</span></button>
+          <button class="pain reveal-up" type="button" aria-pressed="false"><span class="pain__check" aria-hidden="true"></span><span>Tudo depende de mim. Se eu paro, a empresa para.</span></button>
+          <button class="pain reveal-up" type="button" aria-pressed="false"><span class="pain__check" aria-hidden="true"></span><span>Cliente marca horário e falta, e ninguém lembra de confirmar.</span></button>
+          <button class="pain reveal-up" type="button" aria-pressed="false"><span class="pain__check" aria-hidden="true"></span><span>Sei que a IA poderia me ajudar, mas não sei por onde começar.</span></button>
+        </div>
+
+        <div class="pains__result" aria-live="polite">
+          <p class="pains__count"><strong id="painCount">0</strong> de 8</p>
+          <p class="pains__text" id="painText">Marque acima o que acontece com você.</p>
+          <a class="button button--primary" id="painCta" href="https://wa.me/5541920011012?text=Ol%C3%A1%2C%20Andon%20Sigma!%20Me%20identifiquei%20com%20os%20problemas%20do%20site." target="_blank" rel="noopener">Quero resolver isso</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. QUANTO CUSTA NÃO FAZER NADA -->
+    <section class="section cost" aria-labelledby="cost-title">
+      <div class="wrap cost__inner">
+        <div class="cost__text reveal-side">
+          <span class="eyebrow">O custo invisível</span>
+          <h2 class="section__title" id="cost-title">QUANTO O TRABALHO MANUAL ESTÁ CUSTANDO?</h2>
+          <p class="section__lead">Faça a conta com os seus números. Ninguém vê esse custo no extrato, mas ele sai do seu bolso e da sua vida todo mês.</p>
+        </div>
+
+        <div class="calc reveal-up">
+          <label class="calc__field">
+            <span>Horas por semana em tarefas repetitivas</span>
+            <input type="range" id="calcHours" min="1" max="40" value="10">
+            <output id="calcHoursOut">10 h</output>
+          </label>
+          <label class="calc__field">
+            <span>Quanto vale uma hora sua (R$)</span>
+            <input type="range" id="calcRate" min="20" max="400" step="10" value="80">
+            <output id="calcRateOut">R$ 80</output>
+          </label>
+          <div class="calc__result">
+            <p><strong id="calcYearHours">480</strong> horas por ano</p>
+            <p class="calc__money">R$ <strong id="calcYearMoney">38.400</strong> por ano</p>
+            <span>em trabalho que poderia rodar sozinho</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SEM x COM (base: Página 20) -->
+    <section class="section comparison-block" aria-labelledby="comparison-title">
+      <div class="wrap">
+        <div class="section__head section__head--center">
+          <span class="eyebrow">Compare</span>
+          <h2 class="section__title" id="comparison-title">A MESMA EMPRESA. DOIS JEITOS DE TRABALHAR.</h2>
+        </div>
+
+        <div class="comparison-grid">
+          <article class="comparison-card comparison-card--negative">
+            <div class="comparison-card__head"><h3 class="comparison-card__title">Hoje</h3></div>
+            <ul class="comparison-list">
+              <li class="comparison-list__item reveal-mark"><span>Você responde cada mensagem, uma por uma</span></li>
+              <li class="comparison-list__item reveal-mark"><span>Site parado, que ninguém encontra</span></li>
+              <li class="comparison-list__item reveal-mark"><span>Redes sociais sem frequência</span></li>
+              <li class="comparison-list__item reveal-mark"><span>Decisão no achismo, sem números</span></li>
+              <li class="comparison-list__item reveal-mark"><span>Fim de semana resolvendo pendência</span></li>
+            </ul>
+          </article>
+
+          <article class="comparison-card comparison-card--light comparison-card--positive">
+            <div class="comparison-card__head"><h3 class="comparison-card__title">Com a Andon Sigma</h3></div>
+            <ul class="comparison-list">
+              <li class="comparison-list__item reveal-mark"><span>Agente de IA atende, agenda e confirma 24h</span></li>
+              <li class="comparison-list__item reveal-mark"><span>Site rápido que aparece no Google e vende</span></li>
+              <li class="comparison-list__item reveal-mark"><span>Conteúdo planejado e publicado com constância</span></li>
+              <li class="comparison-list__item reveal-mark"><span>Painel com vendas, custos e lucro atualizados</span></li>
+              <li class="comparison-list__item reveal-mark"><span>Processo que roda mesmo quando você não está</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CATÁLOGO DE SERVIÇOS (base: cartões do andon-nova-home666) -->
+    <section class="section sec-catalog" id="servicos" aria-labelledby="catalog-title">
+      <span class="cat-grain" aria-hidden="true"></span>
+      <div class="wrap">
+        <div class="section__head catalog__head">
+          <div>
+            <span class="eyebrow">O que a Andon faz</span>
+            <h2 class="section__title" id="catalog-title">NOVE FRENTES. UM SÓ OBJETIVO: SEU TEMPO DE VOLTA.</h2>
+            <p class="section__lead">Passe o mouse ou toque num cartão para ver o que entra em cada frente. Arraste a fileira para os lados.</p>
+          </div>
+          <div class="cat-nav">
+            <button class="cat-arrow" type="button" data-dir="-1" aria-label="Frente anterior"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 6 9l5 5"/></svg></button>
+            <button class="cat-arrow" type="button" data-dir="1" aria-label="Próxima frente"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 4 5 5-5 5"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cat-rail">
+        <ol class="cat-track">
+          <li class="cat-item is-open" style="--a:150deg;--x:28%">
+            <button class="cat-poster" type="button" aria-expanded="true" aria-controls="cat-l01"><span class="cat-num" aria-hidden="true">01</span><span class="cat-label">Frente 01</span>
+              <span class="cat-info"><h3>Sites e landing pages</h3><span class="cat-desc">Um site que aparece no Google e transforma visita em cliente.</span><span class="cat-meta">6 serviços</span></span></button>
+            <div class="cat-eps" id="cat-l01"><ol><li>Sites institucionais</li><li>Landing pages de venda</li><li>Lojas virtuais</li><li>Páginas de captação de clientes</li><li>SEO para aparecer no Google</li><li>Manutenção e melhoria de sites</li></ol><p class="cat-ent"><b>Exemplo de entrega</b>Site publicado, rápido no celular e ligado ao WhatsApp e à agenda.</p></div>
+          </li>
+          <li class="cat-item" style="--a:190deg;--x:70%">
+            <button class="cat-poster" type="button" aria-expanded="false" aria-controls="cat-l02"><span class="cat-num" aria-hidden="true">02</span><span class="cat-label">Frente 02</span>
+              <span class="cat-info"><h3>Agentes de IA e chatbots</h3><span class="cat-desc">Atendimento que responde, agenda e vende 24 horas por dia.</span><span class="cat-meta">6 serviços</span></span></button>
+            <div class="cat-eps" id="cat-l02"><ol><li>Atendente de IA no WhatsApp e Instagram</li><li>Agendamento e confirmação automática</li><li>Agentes que leem e-mails e documentos</li><li>Assistentes internos para a equipe</li><li>IA que responde com os seus documentos</li><li>Revisão humana no que importa</li></ol><p class="cat-ent"><b>Exemplo de entrega</b>Chatbot que tira dúvidas, marca horário e avisa você só quando precisa.</p></div>
+          </li>
+          <li class="cat-item" style="--a:130deg;--x:40%">
+            <button class="cat-poster" type="button" aria-expanded="false" aria-controls="cat-l03"><span class="cat-num" aria-hidden="true">03</span><span class="cat-label">Frente 03</span>
+              <span class="cat-info"><h3>Automações</h3><span class="cat-desc">O trabalho repetitivo acontece sozinho, no horário certo.</span><span class="cat-meta">6 serviços</span></span></button>
+            <div class="cat-eps" id="cat-l03"><ol><li>Integração entre ferramentas e sistemas</li><li>Relatórios que se montam e se enviam</li><li>Lembretes e cobranças automáticas</li><li>Planilhas que se atualizam sozinhas</li><li>Formulários e checklists digitais</li><li>Fluxos de aprovação</li></ol><p class="cat-ent"><b>Exemplo de entrega</b>Pedido do site cai no sistema, gera cobrança e avisa a equipe.</p></div>
+          </li>
+          <li class="cat-item" style="--a:210deg;--x:60%">
+            <button class="cat-poster" type="button" aria-expanded="false" aria-controls="cat-l04"><span class="cat-num" aria-hidden="true">04</span><span class="cat-label">Frente 04</span>
+              <span class="cat-info"><h3>Criação de conteúdo</h3><span class="cat-desc">Redes sociais com frequência, sem tomar o seu dia.</span><span class="cat-meta">6 serviços</span></span></button>
+            <div class="cat-eps" id="cat-l04"><ol><li>Planejamento de conteúdo mensal</li><li>Posts e carrosséis</li><li>Roteiros para vídeos e Reels</li><li>Legendas e textos com a sua voz</li><li>Fluxo de produção com IA</li><li>Calendário de publicação</li></ol><p class="cat-ent"><b>Exemplo de entrega</b>Um mês de posts planejados, criados e prontos para publicar.</p></div>
+          </li>
+          <li class="cat-item" style="--a:165deg;--x:22%">
+            <button class="cat-poster" type="button" aria-expanded="false" aria-controls="cat-l05"><span class="cat-num" aria-hidden="true">05</span><span class="cat-label">Frente 05</span>
+              <span class="cat-info"><h3>Sistemas sob medida</h3><span class="cat-desc">Ferramentas feitas para a sua rotina, não o contrário.</span><span class="cat-meta">6 serviços</span></span></button>
+            <div class="cat-eps" id="cat-l05"><ol><li>Sistemas web com login e histórico</li><li>Gestão de clientes (CRM)</li><li>Controle de estoque e pedidos</li><li>Financeiro e cobranças</li><li>Qualidade e não conformidades</li><li>Acesso pelo celular</li></ol><p class="cat-ent"><b>Exemplo de entrega</b>Sistema web com cadastro, fluxo de aprovação e indicadores.</p></div>
+          </li>
+          <li class="cat-item" style="--a:140deg;--x:76%">
+            <button class="cat-poster" type="button" aria-expanded="false" aria-controls="cat-l06"><span class="cat-num" aria-hidden="true">06</span><span class="cat-label">Frente 06</span>
+              <span class="cat-info"><h3>Dados e painéis</h3><span class="cat-desc">Saiba quanto vende, gasta e lucra, sem abrir planilha.</span><span class="cat-meta">5 serviços</span></span></button>
+            <div class="cat-eps" id="cat-l06"><ol><li>Dashboards gerenciais</li><li>Power BI</li><li>Indicadores de vendas</li><li>Indicadores de produção e qualidade</li><li>Relatórios de desempenho</li></ol><p class="cat-ent"><b>Exemplo de entrega</b>Painel com faturamento, metas e lucro, atualizado sozinho.</p></div>
+          </li>
+          <li class="cat-item" style="--a:175deg;--x:35%">
+            <button class="cat-poster" type="button" aria-expanded="false" aria-controls="cat-l07"><span class="cat-num" aria-hidden="true">07</span><span class="cat-label">Frente 07</span>
+              <span class="cat-info"><h3>Google Ads e marketplaces</h3><span class="cat-desc">Mais gente encontrando e comprando de você.</span><span class="cat-meta">5 serviços</span></span></button>
+            <div class="cat-eps" id="cat-l07"><ol><li>Campanhas no Google Ads</li><li>Mercado Livre</li><li>Shopee</li><li>Otimização de anúncios</li><li>Perfil no LinkedIn</li></ol><p class="cat-ent"><b>Exemplo de entrega</b>Campanha estruturada e anúncios otimizados para vender.</p></div>
+          </li>
+          <li class="cat-item" style="--a:200deg;--x:65%">
+            <button class="cat-poster" type="button" aria-expanded="false" aria-controls="cat-l08"><span class="cat-num" aria-hidden="true">08</span><span class="cat-label">Frente 08</span>
+              <span class="cat-info"><h3>Design e apresentações</h3><span class="cat-desc">Materiais que passam confiança antes da primeira conversa.</span><span class="cat-meta">6 serviços</span></span></button>
+            <div class="cat-eps" id="cat-l08"><ol><li>Identidade visual e logotipo</li><li>Apresentações comerciais</li><li>Pitch decks</li><li>E-books e catálogos</li><li>Criativos para anúncios</li><li>Aplicativos publicados nas lojas</li></ol><p class="cat-ent"><b>Exemplo de entrega</b>Identidade visual completa e apresentação comercial prontas.</p></div>
+          </li>
+          <li class="cat-item" style="--a:155deg;--x:50%">
+            <button class="cat-poster" type="button" aria-expanded="false" aria-controls="cat-l09"><span class="cat-num" aria-hidden="true">09</span><span class="cat-label">Frente 09</span>
+              <span class="cat-info"><h3>Treinamento em IA</h3><span class="cat-desc">Sua equipe usando IA no dia a dia, com segurança.</span><span class="cat-meta">4 serviços</span></span></button>
+            <div class="cat-eps" id="cat-l09"><ol><li>Workshop prático de 3 a 4 horas</li><li>Prompts para o dia a dia</li><li>Casos da própria empresa</li><li>Segurança dos dados</li></ol><p class="cat-ent"><b>Exemplo de entrega</b>Equipe treinada, com os prompts prontos para usar.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6. RESULTADOS — antes e depois (base: Revelando Resultado) -->
+    <section class="section results" id="resultados" aria-labelledby="results-title">
+      <div class="wrap">
+        <div class="section__head section__head--center">
+          <span class="eyebrow">Resultados</span>
+          <h2 class="section__title" id="results-title">ANTES E DEPOIS DA ANDON</h2>
+          <p class="section__lead">Arraste para ver o que muda numa clínica de estética depois do site, do agendamento online e do atendente de IA.</p>
+        </div>
+
+        <div class="ba-card" data-initial-position="50">
+          <div class="ba-layer ba-layer--before" aria-hidden="true">
+            <span class="ba-badge">Antes</span>
+            <ul class="ba-list">
+              <li><strong>4 h por dia</strong> respondendo WhatsApp</li>
+              <li><strong>22%</strong> dos clientes faltavam</li>
+              <li><strong>Sem site</strong> só o Instagram</li>
+              <li><strong>Agenda</strong> em caderno e planilha</li>
+            </ul>
+          </div>
+          <div class="ba-layer ba-layer--after" aria-hidden="true">
+            <span class="ba-badge ba-badge--after">Depois</span>
+            <ul class="ba-list ba-list--after">
+              <li><strong>40 min por dia</strong> só no que precisa dela</li>
+              <li><strong>6%</strong> de faltas com confirmação automática</li>
+              <li><strong>1ª página</strong> do Google no bairro</li>
+              <li><strong>Agenda online</strong> aberta 24 horas</li>
+            </ul>
+          </div>
+          <div class="ba-handle" aria-hidden="true"><span class="ba-handle__knob">‹ ›</span></div>
+          <label class="sr-only" for="baRange">Posição da comparação entre antes e depois</label>
+          <input class="sr-range-input" id="baRange" type="range" min="0" max="100" value="50" step="1">
+        </div>
+
+        <div class="results__stats">
+          <article class="result-stat reveal-up"><p class="result-stat__num"><span class="counter" data-target="70">0</span>%</p><p class="result-stat__label">menos tempo no atendimento de uma clínica</p></article>
+          <article class="result-stat reveal-up"><p class="result-stat__num"><span class="counter" data-target="3">0</span>x</p><p class="result-stat__label">mais pedidos de orçamento com site novo e Google</p></article>
+          <article class="result-stat reveal-up"><p class="result-stat__num">2 dias → <span class="counter" data-target="15">0</span> min</p><p class="result-stat__label">para o relatório mensal de uma indústria</p></article>
+          <article class="result-stat reveal-up"><p class="result-stat__num">≈ R$ <span class="counter" data-target="1.9" data-decimals="1">0</span> mi</p><p class="result-stat__label">em redução de custos no programa Master Black Belt</p></article>
+        </div>
+        <!-- ATENÇÃO: o antes/depois e os 3 primeiros números são ilustrativos. Trocar por casos reais antes de publicar. -->
+      </div>
+    </section>
+
+    <!-- 7. FRASE QUE SE ESCREVE (base: Página 20) -->
+    <section class="section quote-block" aria-labelledby="quote-title">
+      <div class="quote-block__inner">
+        <article class="quote-panel">
+          <h2 class="quote-panel__text reveal-write" id="quote-title">
+            Você não precisa trabalhar mais.
+            <em>Precisa parar de fazer o que uma máquina faria melhor.</em>
+          </h2>
+          <p class="quote-panel__meta reveal-write reveal-write--delay">
+            Antes de qualquer tecnologia, a Andon Sigma entende como a sua
+            empresa funciona. Depois escolhe o que resolve: site, automação,
+            agente de IA, conteúdo ou sistema.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 8. DEPOIMENTOS -->
+    <section class="section testimonials" aria-labelledby="testimonials-title">
+      <div class="wrap">
+        <div class="section__head section__head--center">
+          <span class="eyebrow">Quem já tem o tempo de volta</span>
+          <h2 class="section__title" id="testimonials-title">O QUE DIZEM OS CLIENTES</h2>
+        </div>
+        <!-- ATENÇÃO: depoimentos ilustrativos. Substituir por depoimentos reais (com autorização) antes de publicar. -->
+        <div class="tcar" aria-roledescription="carrossel" aria-label="Depoimentos">
+          <div class="tcar__viewport">
+            <div class="tcar__track">
+              <figure class="testimonial">
+                <span class="testimonial__tag">Agendamento + site</span>
+                <span class="testimonial__stars" aria-label="5 de 5 estrelas">★★★★★</span>
+                <blockquote>Eu respondia cliente até meia-noite. Hoje o agendamento é pelo site e o lembrete sai sozinho. As faltas caíram e eu voltei a jantar com a minha família.</blockquote>
+                <figcaption><span class="testimonial__avatar">MR</span><span><b>Mariana R.</b>Clínica de estética · Curitiba</span></figcaption>
+              </figure>
+              <figure class="testimonial">
+                <span class="testimonial__tag">Automação</span>
+                <span class="testimonial__stars" aria-label="5 de 5 estrelas">★★★★★</span>
+                <blockquote>A Débora entendeu o nosso processo antes de falar de tecnologia. O relatório que levava dois dias agora chega pronto toda segunda às 8h.</blockquote>
+                <figcaption><span class="testimonial__avatar">RT</span><span><b>Ricardo T.</b>Gerente de qualidade · Indústria</span></figcaption>
+              </figure>
+              <figure class="testimonial">
+                <span class="testimonial__tag">Site + agente de IA</span>
+                <span class="testimonial__stars" aria-label="5 de 5 estrelas">★★★★★</span>
+                <blockquote>Site novo, Google funcionando e um assistente que responde as dúvidas no WhatsApp. Os pedidos de orçamento triplicaram em três meses.</blockquote>
+                <figcaption><span class="testimonial__avatar">AP</span><span><b>Ana P.</b>Escritório de arquitetura</span></figcaption>
+              </figure>
+              <figure class="testimonial">
+                <span class="testimonial__tag">Criação de conteúdo</span>
+                <span class="testimonial__stars" aria-label="5 de 5 estrelas">★★★★★</span>
+                <blockquote>Eu não postava fazia três meses. Agora recebo o calendário do mês pronto e o Instagram voltou a trazer cliente novo toda semana.</blockquote>
+                <figcaption><span class="testimonial__avatar">JM</span><span><b>Juliana M.</b>Salão de beleza · São José dos Pinhais</span></figcaption>
+              </figure>
+              <figure class="testimonial">
+                <span class="testimonial__tag">Agente de IA</span>
+                <span class="testimonial__stars" aria-label="5 de 5 estrelas">★★★★★</span>
+                <blockquote>O agente lê os pedidos que chegam por e-mail e já lança no sistema. A gente parou de perder pedido e ninguém mais passa a manhã digitando.</blockquote>
+                <figcaption><span class="testimonial__avatar">CE</span><span><b>Carlos E.</b>Distribuidora de peças</span></figcaption>
+              </figure>
+              <figure class="testimonial">
+                <span class="testimonial__tag">Treinamento em IA</span>
+                <span class="testimonial__stars" aria-label="5 de 5 estrelas">★★★★★</span>
+                <blockquote>Achei que IA era coisa de empresa grande. Depois do workshop a equipe passou a usar no dia a dia já na primeira semana, com segurança.</blockquote>
+                <figcaption><span class="testimonial__avatar">FL</span><span><b>Fernanda L.</b>Escritório de contabilidade</span></figcaption>
+              </figure>
+              <figure class="testimonial">
+                <span class="testimonial__tag">Painel de gestão</span>
+                <span class="testimonial__stars" aria-label="5 de 5 estrelas">★★★★★</span>
+                <blockquote>Pela primeira vez eu sei quanto lucro no mês. O painel abre no celular e se atualiza sozinho. Parei de decidir no achismo.</blockquote>
+                <figcaption><span class="testimonial__avatar">PS</span><span><b>Paulo S.</b>Loja de materiais de construção</span></figcaption>
+              </figure>
+              <figure class="testimonial">
+                <span class="testimonial__tag">Loja virtual</span>
+                <span class="testimonial__stars" aria-label="5 de 5 estrelas">★★★★★</span>
+                <blockquote>A loja virtual ficou pronta em duas semanas, ligada ao WhatsApp, e vendeu já no primeiro fim de semana. Atendimento impecável do começo ao fim.</blockquote>
+                <figcaption><span class="testimonial__avatar">BC</span><span><b>Beatriz C.</b>Moda feminina · loja online</span></figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="tcar__nav">
+            <button class="cat-arrow tcar__btn" type="button" data-dir="-1" aria-label="Depoimento anterior"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 6 9l5 5"/></svg></button>
+            <div class="tcar__dots" role="tablist" aria-label="Escolher depoimento"></div>
+            <button class="cat-arrow tcar__btn" type="button" data-dir="1" aria-label="Próximo depoimento"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 4 5 5-5 5"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. QUEM LIDERA (base: Blue Apresentation) -->
+    <section class="section creator-block" id="sobre" aria-labelledby="creator-title">
+      <div class="wrap">
+        <div class="section__head">
+          <span class="eyebrow">// Quem lidera</span>
+          <h2 class="section__title" id="creator-title">QUEM É DÉBORA CRISTINA?</h2>
+        </div>
+
+        <div class="creator-grid">
+          <div class="hud-card">
+            <span class="hud-card__corner hud-card__corner--a" aria-hidden="true"></span>
+            <span class="hud-card__corner hud-card__corner--b" aria-hidden="true"></span>
+            <span class="hud-card__ticks" aria-hidden="true"></span>
+            <img src="assets/images/debora-cristina.jpg" alt="Débora Cristina, fundadora da Andon Sigma" width="720" height="953" loading="lazy">
+            <span class="hud-card__scan" aria-hidden="true"></span>
+          </div>
+
+          <div class="creator-content reveal-side">
+            <h3 class="creator-content__headline">Engenharia, tecnologia e IA a serviço do seu tempo</h3>
+            <p class="creator-content__bio">
+              Engenheira mecânica, Débora passou anos dentro da indústria
+              resolvendo problemas de processo e qualidade. Lá descobriu que a
+              maior parte do trabalho que cansa as pessoas pode ser feita por
+              sistemas, automações e IA. Fundou a Andon Sigma para levar isso
+              para empresas de todos os tamanhos.
+            </p>
+            <div class="stats-grid">
+              <article class="stat-card"><span class="stat-card__index">/001/</span><p class="stat-card__number">Master</p><span class="stat-card__label">Black Belt em Lean Six Sigma</span></article>
+              <article class="stat-card"><span class="stat-card__index">/002/</span><p class="stat-card__number">Pós em IA</p><span class="stat-card__label">Engenharia de IA e Ciência de Dados</span></article>
+              <article class="stat-card"><span class="stat-card__index">/003/</span><p class="stat-card__number">MBA</p><span class="stat-card__label">em Gestão da Qualidade</span></article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. PRIMEIRO PASSO (base: Página 20) -->
+    <section class="section offer-block" id="contato" aria-labelledby="offer-title">
+      <div class="offer-block__inner">
+        <article class="offer-card">
+          <span class="offer-card__eyebrow">Primeiro passo</span>
+          <h2 class="offer-card__title" id="offer-title">CONVERSA DE 20 MINUTOS</h2>
+          <p class="offer-card__lead">Você conta o que mais toma o seu tempo. Você sai da conversa sabendo o que dá para automatizar e por onde começar.</p>
+          <ul class="offer-list">
+            <li class="offer-list__item">Diagnóstico do que está travando a sua rotina</li>
+            <li class="offer-list__item">Sugestão do que resolver primeiro</li>
+            <li class="offer-list__item">Proposta com escopo, prazo e valor</li>
+            <li class="offer-list__item">Sem compromisso e sem enrolação</li>
+          </ul>
+          <div class="offer-card__footer">
+            <a class="button button--offer" href="https://wa.me/5541920011012?text=Ol%C3%A1%2C%20Andon%20Sigma!%20Quero%20marcar%20a%20conversa%20de%2020%20minutos." target="_blank" rel="noopener">Marcar minha conversa</a>
+            <a class="offer-card__mail" href="mailto:contato@andonsigma.com.br">ou escreva para contato@andonsigma.com.br</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 11. PERGUNTAS FREQUENTES (base: Página 20) -->
+    <section class="section faq-block" aria-labelledby="faq-title">
+      <div class="faq-block__inner">
+        <div class="section__head section__head--center">
+          <span class="eyebrow">FAQ</span>
+          <h2 class="section__title" id="faq-title">PERGUNTAS FREQUENTES</h2>
+        </div>
+        <div class="faq-list" role="list">
+          <article class="faq-item" role="listitem">
+            <button class="faq-item__trigger" type="button" aria-expanded="false"><span class="faq-item__question">Minha empresa é pequena. Isso é para mim?</span><span class="faq-item__icon" aria-hidden="true"></span></button>
+            <div class="faq-item__answer" hidden><p>Principalmente. Quanto menor a equipe, mais cada hora conta. Clínicas, salões, escritórios, lojas e indústrias usam as mesmas soluções em tamanhos diferentes.</p></div>
+          </article>
+          <article class="faq-item" role="listitem">
+            <button class="faq-item__trigger" type="button" aria-expanded="false"><span class="faq-item__question">Preciso entender de tecnologia?</span><span class="faq-item__icon" aria-hidden="true"></span></button>
+            <div class="faq-item__answer" hidden><p>Não. Você explica como trabalha hoje. A Andon Sigma desenha, constrói, coloca no ar e ensina você e a equipe a usar.</p></div>
+          </article>
+          <article class="faq-item" role="listitem">
+            <button class="faq-item__trigger" type="button" aria-expanded="false"><span class="faq-item__question">Quanto tempo leva?</span><span class="faq-item__icon" aria-hidden="true"></span></button>
+            <div class="faq-item__answer" hidden><p>Um agendamento automático fica pronto em poucos dias. Sites levam de 1 a 2 semanas, painéis de 3 a 4 semanas. Sistemas e agentes de IA têm o prazo definido depois da conversa.</p></div>
+          </article>
+          <article class="faq-item" role="listitem">
+            <button class="faq-item__trigger" type="button" aria-expanded="false"><span class="faq-item__question">Quanto custa?</span><span class="faq-item__icon" aria-hidden="true"></span></button>
+            <div class="faq-item__answer" hidden><p>Depende do que você precisa. Depois da conversa de 20 minutos você recebe uma proposta com escopo, prazo e valor fechados, sem surpresa.</p></div>
+          </article>
+          <article class="faq-item" role="listitem">
+            <button class="faq-item__trigger" type="button" aria-expanded="false"><span class="faq-item__question">A IA vai responder coisa errada para o meu cliente?</span><span class="faq-item__icon" aria-hidden="true"></span></button>
+            <div class="faq-item__answer" hidden><p>O agente responde só com as informações da sua empresa e passa para você o que precisa de decisão humana. Você acompanha tudo.</p></div>
+          </article>
+          <article class="faq-item" role="listitem">
+            <button class="faq-item__trigger" type="button" aria-expanded="false"><span class="faq-item__question">Atende fora de Curitiba?</span><span class="faq-item__icon" aria-hidden="true"></span></button>
+            <div class="faq-item__answer" hidden><p>Sim. O atendimento é remoto em todo o Brasil, com reuniões por vídeo.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <img class="footer__logo" src="assets/images/logo-escuro-frase.svg" alt="Andon Sigma · Seu trabalho valorizado, seu tempo de volta" width="300" height="128" loading="lazy">
+      <div class="footer__contact">
+        <a href="https://wa.me/5541920011012" target="_blank" rel="noopener">WhatsApp (41) 92001-1012</a>
+        <a href="mailto:contato@andonsigma.com.br">contato@andonsigma.com.br</a>
+        <span>Curitiba (PR) · todo o Brasil</span>
+      </div>
     </div>
-    <div class="ft-bottom">
-      <span>© 2026 Andon Sigma. Todos os direitos reservados.</span>
-      <span class="mono ft-status"><i></i>sistemas online · automação de processos</span>
-    </div>
-  </div>
-</footer>
+    <p class="footer__copy">© 2026 Andon Sigma. Todos os direitos reservados.</p>
+  </footer>
 
-<script>
-// aparece ao rolar
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
+  <a class="wa-float" href="https://wa.me/5541920011012?text=Ol%C3%A1%2C%20Andon%20Sigma!%20Vi%20o%20site%20e%20quero%20conversar." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>
+  </a>
 
-// brilho que segue o mouse nos cartões
-document.querySelectorAll('.card').forEach(c=>c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
-
-// log do painel (exemplo ilustrativo de um fluxo)
-const linhas=[
-  ['hl','$ iniciar fluxo --origem planilha'],
-  ['','  lendo dados de entrada...'],
-  ['ok','✓ dados validados'],
-  ['ok','✓ cálculos e conferência feitos'],
-  ['ok','✓ registros enviados ao sistema'],
-  ['ok','✓ painel atualizado'],
-  ['hl','→ só o que precisa de decisão vai para você']
-];
-const log=document.getElementById('log');
-function rodar(){
-  log.innerHTML='';
-  linhas.forEach((l,i)=>setTimeout(()=>{const d=document.createElement('div');d.className=l[0];d.textContent=l[1];log.appendChild(d);
-    if(i===linhas.length-1){const c=document.createElement('span');c.className='cursor';d.append(' ',c);setTimeout(rodar,4000)}},i*650));
-}
-rodar();
-
-// abas de tecnologias
-document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('.tab-btn').forEach(x=>x.setAttribute('aria-selected','false'));
-  document.querySelectorAll('.tab-panel').forEach(x=>x.classList.remove('active'));
-  b.setAttribute('aria-selected','true');
-  const pnl=document.getElementById('tab-'+b.dataset.tab); pnl.classList.add('active');
-  pnl.querySelectorAll('.tool').forEach((t,i)=>t.style.animationDelay=(i*60)+'ms');
-}));
-document.querySelectorAll('.tab-panel.active .tool').forEach((t,i)=>t.style.animationDelay=(i*60)+'ms');
-
-// demo de limpeza (dados ilustrativos)
-const raw=[
- [['CLIENTE A LTDA','bad'],['28/10/26','bad'],['850','bad'],['aberto','bad']],
- [['Cliente A Ltda.',''],['2026-11-03','bad'],['R$ 1.200,50',''],['Aberto','']],
- [['cliente b','bad'],['5 nov 2026','bad'],['R$980','bad'],['ENCERRADO','bad']],
- [[' Cliente C  ','bad'],['07/11/2026',''],['2.310,00','bad'],['Em análise','']],
- [['Cliente A Ltda.',''],['2026-11-03','bad'],['R$ 1.200,50',''],['Aberto','']],
- [['','bad'],['','bad'],['','bad'],['','bad']]
-];
-const clean=[
- [['Cliente A','fixed'],['28/10/2026','fixed'],['R$ 850,00','fixed'],['Aberto','fixed']],
- [['Cliente A',''],['03/11/2026','fixed'],['R$ 1.200,50',''],['Aberto','']],
- [['Cliente B','fixed'],['05/11/2026','fixed'],['R$ 980,00','fixed'],['Encerrado','fixed']],
- [['Cliente C','fixed'],['07/11/2026',''],['R$ 2.310,00','fixed'],['Em análise','']],
- 'dup','vazia'
-];
-const tb=document.querySelector('#cleanTable tbody'), lg=document.getElementById('cleanLog'), bt=document.getElementById('btnClean');
-function draw(rows){tb.innerHTML='';rows.forEach(r=>{const tr=document.createElement('tr');r.forEach(([v,c])=>{const td=document.createElement('td');td.textContent=v||'—';if(c)td.className=c;tr.appendChild(td)});tb.appendChild(tr)})}
-draw(raw);
-let done=false;
-bt.addEventListener('click',()=>{
-  if(done){draw(raw);lg.innerHTML='<div>aguardando execução...</div><div class="score"><div><b>62%</b><span>dados válidos</span></div></div>';bt.textContent='Limpar dados';done=false;return}
-  bt.disabled=true; lg.innerHTML='';
-  const steps=['→ padronizando nomes de clientes','✓ 3 nomes unificados','→ convertendo datas para dd/mm/aaaa','✓ 3 datas corrigidas','→ formatando valores em reais','✓ 3 valores padronizados','✓ 1 linha duplicada removida','✓ 1 linha vazia removida'];
-  steps.forEach((t,i)=>setTimeout(()=>{const d=document.createElement('div');d.textContent=t;if(t[0]==='✓')d.className='ok';lg.appendChild(d);
-    if(i===steps.length-1){
-      const rows=tb.querySelectorAll('tr');
-      clean.forEach((r,j)=>{const tr=rows[j];if(typeof r==='string'){tr.className='gone';setTimeout(()=>tr.remove(),700)}else{r.forEach(([v,c],k)=>{const td=tr.children[k];td.textContent=v;td.className=c})}});
-      const sc=document.createElement('div');sc.className='score';sc.innerHTML='<div><b>62%</b><span>antes</span></div><div><b style="color:var(--green)">100%</b><span>depois</span></div>';lg.appendChild(sc);
-      bt.disabled=false;bt.textContent='Ver de novo';done=true;
-    }},i*420));
-});
-</script>
-<script>
-(function(){
-  var rail=document.querySelector('.scroll-rail'),fill=rail.querySelector('.scroll-fill'),dot=rail.querySelector('.scroll-dot');
-  var secs=[['para-quem','Para quem'],['servicos','Serviços'],['catalogo','Catálogo'],['tecnologias','Tecnologias'],['cases','Resultados'],['nome','O nome'],['como','Como funciona'],['sobre','Sobre'],['contato','Contato']];
-  var ticks=[];
-  secs.forEach(function(x){var el=document.getElementById(x[0]);if(!el)return;var a=document.createElement('a');a.className='scroll-tick';a.href='#'+x[0];a.setAttribute('aria-label',x[1]);rail.appendChild(a);ticks.push([a,el]);});
-  var max=1,ticking=false;
-  function layout(){max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);ticks.forEach(function(t){var p=Math.min(1,Math.max(0,(t[1].getBoundingClientRect().top+window.scrollY-90)/max));t[0].style.top=(p*100)+'%';t[0].dataset.p=p;});update();}
-  function update(){ticking=false;var p=Math.min(1,Math.max(0,window.scrollY/max));fill.style.height=(p*100)+'%';dot.style.top=(p*100)+'%';ticks.forEach(function(t){t[0].classList.toggle('on',p>=parseFloat(t[0].dataset.p)-0.002);});}
-  window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});
-  window.addEventListener('resize',layout);window.addEventListener('load',layout);layout();
-})();
-</script>
-<script>
-(function(){
-  var c=document.querySelector('.hero-net'); if(!c||!c.getContext) return;
-  var x=c.getContext('2d'), dpr=Math.min(2,window.devicePixelRatio||1), W=0,H=0,nodes=[],pulses=[],run=true,last=0;
-  var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function size(){var r=c.getBoundingClientRect();W=r.width;H=r.height;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
-    var n=Math.min(70,Math.round(W*H/15000));nodes=[];for(var i=0;i<n;i++)nodes.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,g:Math.random()<.25});}
-  var D=150;
-  function frame(t){
-    if(!run){last=t;return requestAnimationFrame(frame);}
-    var dt=Math.min(50,t-last||16);last=t;
-    x.clearRect(0,0,W,H);
-    for(var i=0;i<nodes.length;i++){var a=nodes[i];if(!still){a.x+=a.vx*dt*.06;a.y+=a.vy*dt*.06;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;}
-      for(var j=i+1;j<nodes.length;j++){var b=nodes[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.sqrt(dx*dx+dy*dy);
-        if(d<D){x.strokeStyle='rgba(242,169,0,'+(0.22*(1-d/D)).toFixed(3)+')';x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();
-          if(!still&&pulses.length<6&&Math.random()<0.0006)pulses.push({a:a,b:b,p:0});}}}
-    for(var k=0;k<nodes.length;k++){var m=nodes[k];x.fillStyle=m.g?'rgba(61,220,151,.85)':'rgba(242,169,0,.75)';x.beginPath();x.arc(m.x,m.y,m.g?2.2:1.6,0,7);x.fill();}
-    for(var q=pulses.length-1;q>=0;q--){var P=pulses[q];P.p+=dt/900;if(P.p>=1){pulses.splice(q,1);continue;}
-      var px=P.a.x+(P.b.x-P.a.x)*P.p,py=P.a.y+(P.b.y-P.a.y)*P.p;x.fillStyle='rgba(255,201,77,.95)';x.shadowColor='#F2A900';x.shadowBlur=10;x.beginPath();x.arc(px,py,2.6,0,7);x.fill();x.shadowBlur=0;}
-    if(!still)requestAnimationFrame(frame);
-  }
-  size();window.addEventListener('resize',size);
-  if('IntersectionObserver' in window)new IntersectionObserver(function(e){run=e[0].isIntersecting;}).observe(c);
-  requestAnimationFrame(frame);
-})();
-</script>
-<script>
-(function(){
-  var orb=document.querySelector('.orbit'); if(!orb) return;
-  var cards=[].slice.call(orb.querySelectorAll('.orb-card')), n=cards.length, dotsBox=document.querySelector('.orb-dots');
-  var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var target=0, cur=0, hover=false, flat=false, timer=null, raf=null;
-  var dots=cards.map(function(c,i){var b=document.createElement('button');b.setAttribute('aria-label','Resultado '+(i+1));b.onclick=function(){go(i-mod(target))};dotsBox.appendChild(b);return b;});
-  function mod(x){return ((Math.round(x)%n)+n)%n;}
-  function go(d){target+=d; if(flat){var c=cards[mod(target)];orb.scrollTo({left:c.offsetLeft-(orb.clientWidth-c.offsetWidth)/2,behavior:still?'auto':'smooth'});} loop(); paint();}
-  function paint(){var k=mod(target);dots.forEach(function(b,i){b.classList.toggle('on',i===k);});}
-  function place(){
-    var W=orb.clientWidth, Rx=Math.min(W*0.43,490), step=2*Math.PI/n;
-    cards.forEach(function(c,i){
-      var a=(i-cur)*step+Math.PI/4, x=Math.sin(a)*Rx, z=Math.cos(a), f=(z+1)/2;
-      var sc=0.66+0.34*f, y=z*70-20;
-      c.style.transform='translate(-50%,-50%) translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) scale('+sc.toFixed(3)+') rotateY('+(-Math.sin(a)*14).toFixed(1)+'deg)';
-      c.style.opacity=(0.22+0.78*Math.pow(f,1.6)).toFixed(3);
-      c.style.filter=z<0.2?'blur('+((0.2-z)*2.2).toFixed(2)+'px)':'none';
-      c.style.zIndex=z>0?5:1;
-      c.style.pointerEvents=z>0.4?'auto':'none';
-    });
-  }
-  function loop(){ if(flat) return; cancelAnimationFrame(raf); (function f(){ var d=target-cur; cur+= still?d:d*0.08; if(Math.abs(d)<0.001)cur=target; place(); if(cur!==target) raf=requestAnimationFrame(f); })(); }
-  function mode(){ var f=window.innerWidth<900; if(f===flat) return; flat=f; orb.classList.toggle('flat',flat); cards.forEach(function(c){c.style.zIndex='';c.style.pointerEvents='';}); if(!flat){cur=target;place();} }
-  document.querySelectorAll('.orb-btn').forEach(function(b){b.onclick=function(){go(+b.dataset.d);};});
-  orb.addEventListener('mouseenter',function(){hover=true;}); orb.addEventListener('mouseleave',function(){hover=false;});
-  orb.addEventListener('focusin',function(){hover=true;}); orb.addEventListener('focusout',function(){hover=false;});
-  orb.addEventListener('scroll',function(){ if(!flat) return; var mid=orb.scrollLeft+orb.clientWidth/2,best=0,bd=1e9; cards.forEach(function(c,i){var d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid); if(d<bd){bd=d;best=i;}}); target=best; paint(); },{passive:true});
-  if(!still) timer=setInterval(function(){ if(!hover&&!document.hidden&&!flat) go(1); },4500);
-  window.addEventListener('resize',function(){mode(); if(!flat) place();});
-  mode(); place(); paint();
-})();
-</script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/sphere.js"></script>
 </body>
 </html>
