@@ -389,21 +389,19 @@ main, footer, .topbar { position: relative; z-index: 1; }
 .reveal-write--delay .reveal-word { transition-delay: calc(180ms + (var(--word-index, 0) * 45ms)); }
 
 /* =========== 8. DEPOIMENTOS =========== */
-/* carrossel */
+/* faixa contínua de depoimentos: anda sozinha, sem setas, pausa com o mouse em cima */
+.testimonials, .hero { overflow-x: clip; }
 .tcar__viewport {
-  overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
-  scrollbar-width: none; -webkit-overflow-scrolling: touch;
-  margin: 0 -8px; padding: 8px;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
-          mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
+  overflow: hidden; padding: 8px 0;
+  margin: 0 calc(50% - 50vw); /* ocupa a largura toda da tela */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
-.tcar__viewport::-webkit-scrollbar { display: none; }
-.tcar__track { display: flex; gap: 20px; }
-.tcar__track .testimonial { flex: 0 0 calc((100% - 40px) / 3); scroll-snap-align: start; }
-.tcar__nav { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 26px; }
-.tcar__dots { display: flex; gap: 8px; }
-.tcar__dots button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 6px; background: rgba(244, 238, 220, 0.22); cursor: pointer; transition: width 0.3s, background 0.3s; }
-.tcar__dots button[aria-selected="true"] { width: 28px; background: var(--dourado); }
+.tcar__track { display: flex; gap: 20px; width: max-content; animation: tcar-roll var(--tcar-dur, 70s) linear infinite; }
+.tcar__viewport:hover .tcar__track { animation-play-state: paused; }
+.tcar__track .testimonial { flex: 0 0 380px; }
+/* a lista é duplicada no JS: andar metade da faixa (+ meio espaço) emenda sem pulo */
+@keyframes tcar-roll { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 10px)); } }
 .testimonial__tag { align-self: flex-start; margin-bottom: 14px; padding: 4px 10px; border-radius: 999px; background: rgba(212, 174, 82, 0.14); color: var(--luz); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; }
 .testimonial {
   display: flex; flex-direction: column; margin: 0; padding: 28px 26px;
@@ -504,7 +502,6 @@ main, footer, .topbar { position: relative; z-index: 1; }
   .pains__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cost__inner { grid-template-columns: 1fr; gap: 36px; }
   .comparison-grid { grid-template-columns: 1fr; }
-  .tcar__track .testimonial { flex-basis: calc((100% - 20px) / 2); }
   .results__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .creator-grid { grid-template-columns: 1fr; gap: 40px; }
   .hud-card { max-width: 420px; }
@@ -543,7 +540,8 @@ main, footer, .topbar { position: relative; z-index: 1; }
   .ba-list li { font-size: 0.85rem; }
   .ba-list strong { font-size: 1.15rem; }
   .results__stats { grid-template-columns: 1fr; }
-  .tcar__track .testimonial { flex-basis: 86%; }
+  .tcar__track .testimonial { flex-basis: 290px; padding: 22px 20px; }
+  .tcar__track { --tcar-dur: 55s; }
   .quote-panel { padding: 30px 22px 28px; }
   .quote-panel::before, .quote-panel::after { width: 72px; height: 72px; }
   .stats-grid { grid-template-columns: 1fr; }

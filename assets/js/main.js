@@ -191,56 +191,70 @@ document.querySelectorAll(".ba-card").forEach((card) => {
   }
 });
 
-/* ---------- Catálogo: arrastar com inércia, setas, teclado, um cartão aberto (base: andon-nova-home666) ---------- */
+/* ---------- Catálogo: faixa contínua que anda sozinha, sem setas (base: andon-nova-home666) ----------
+   - anda devagar o tempo todo e emenda no fim (os cartões são duplicados)
+   - mouse em cima: para e abre o cartão; mouse sai: fecha e volta a andar
+   - toque no celular: abre o cartão tocado e para; volta a andar 6 s depois
+   - dá para arrastar com o dedo ou o mouse */
 (function () {
   const root = document.getElementById("servicos");
   if (!root) return;
   const rail = root.querySelector(".cat-rail");
   const track = root.querySelector(".cat-track");
-  const items = [].slice.call(root.querySelectorAll(".cat-item"));
-  if (!rail || !track || !items.length) return;
+  if (!rail || !track) return;
+  const originals = [].slice.call(track.children);
+  if (!originals.length) return;
   root.classList.add("is-on");
-  let x = 0, v = 0, target = null, drag = null, raf = 0, lastT = 0, touched = false, timer = 0, visible = false, cur = 0;
 
-  const minX = () => Math.min(0, rail.clientWidth - track.scrollWidth);
-  function open(i, follow) {
-    cur = (i + items.length) % items.length;
-    items.forEach((it, k) => {
-      const on = k === cur;
+  // fecha todos para começar com larguras iguais e duplica a lista
+  originals.forEach((it) => it.classList.remove("is-open"));
+  originals.forEach((it) => {
+    const c = it.cloneNode(true);
+    c.setAttribute("aria-hidden", "true");
+    c.querySelectorAll("button").forEach((b) => b.setAttribute("tabindex", "-1"));
+    c.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+    track.appendChild(c);
+  });
+  const items = [].slice.call(track.children);
+  const SPEED = 38; // px por segundo
+  let x = 0, hover = false, holdUntil = 0, drag = null, lastT = 0, visible = true;
+
+  // largura de uma volta = distância do 1º cartão até a cópia dele
+  const loopW = () => items[originals.length].offsetLeft - items[0].offsetLeft;
+  const wrap = () => {
+    const w = loopW();
+    if (w <= 0) return;
+    while (x <= -w) x += w;
+    while (x > 0) x -= w;
+  };
+  function setOpen(el) {
+    items.forEach((it) => {
+      const on = it === el;
       it.classList.toggle("is-open", on);
-      it.querySelector(".cat-poster").setAttribute("aria-expanded", on ? "true" : "false");
+      const b = it.querySelector(".cat-poster");
+      if (b) b.setAttribute("aria-expanded", on ? "true" : "false");
     });
-    if (follow) setTimeout(() => {
-      const it = items[cur];
-      const w = parseFloat(getComputedStyle(it).getPropertyValue("--w")) || it.offsetWidth;
-      target = Math.max(minX(), Math.min(0, rail.clientWidth / 2 - (it.offsetLeft + w / 2)));
-      kick();
-    }, 40);
   }
   function frame(t) {
-    raf = 0;
-    const dt = lastT ? Math.min(0.05, (t - lastT) / 1000) : 1 / 60;
+    const dt = lastT ? Math.min(0.05, (t - lastT) / 1000) : 0;
     lastT = t;
-    let moving = false;
-    if (!drag) {
-      if (target !== null) {
-        x += (target - x) * Math.min(1, dt * 6);
-        if (Math.abs(target - x) < 0.5) { x = target; target = null; } else moving = true;
-      } else if (Math.abs(v) > 5) { x += v * dt; v *= Math.exp(-dt * 4); moving = true; }
-      const mn = minX();
-      if (x > 0) { x += (0 - x) * Math.min(1, dt * 10); moving = true; }
-      else if (x < mn) { x += (mn - x) * Math.min(1, dt * 10); moving = true; }
-    }
+    const paused = hover || drag || performance.now() < holdUntil || !visible || reduceMotion;
+    if (!paused) { x -= SPEED * dt; wrap(); }
     track.style.transform = "translate3d(" + x.toFixed(2) + "px,0,0)";
-    if (moving || drag) raf = requestAnimationFrame(frame); else lastT = 0;
+    requestAnimationFrame(frame);
   }
-  const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
-  const stopAuto = () => { touched = true; clearTimeout(timer); };
+  requestAnimationFrame(frame);
 
+  // mouse: para e abre ao entrar num cartão; fecha e volta a andar ao sair da faixa
+  items.forEach((it) => {
+    it.addEventListener("mouseenter", () => { if (!drag) { hover = true; setOpen(it); } });
+  });
+  rail.addEventListener("mouseleave", () => { hover = false; setOpen(null); });
+
+  // arrastar (mouse ou dedo) e tocar para abrir
   rail.addEventListener("pointerdown", (e) => {
     if (e.button > 0) return;
-    drag = { x: e.clientX, y: e.clientY, x0: x, t: performance.now(), moved: 0, v: 0, id: e.pointerId };
-    target = null; v = 0;
+    drag = { x: e.clientX, y: e.clientY, x0: x, id: e.pointerId, on: false };
   });
   rail.addEventListener("pointermove", (e) => {
     if (!drag) return;
@@ -251,102 +265,64 @@ document.querySelectorAll(".ba-card").forEach((card) => {
       drag.on = true;
       rail.classList.add("is-drag");
       try { rail.setPointerCapture(drag.id); } catch (_) {}
-      stopAuto(); kick();
     }
-    const now = performance.now(), mn = minX();
-    let nx = drag.x0 + dx;
-    if (nx > 0) nx = nx * 0.35; else if (nx < mn) nx = mn + (nx - mn) * 0.35;
-    drag.v = (nx - x) / Math.max(0.008, (now - drag.t) / 1000) * 0.6 + drag.v * 0.4;
-    drag.t = now;
-    drag.moved = Math.max(drag.moved, Math.abs(dx));
-    x = nx;
+    x = drag.x0 + dx;
+    wrap();
   });
   function release(e) {
     if (!drag) return;
     const d = drag;
     drag = null;
     rail.classList.remove("is-drag");
-    if (d.on) { v = Math.max(-2600, Math.min(2600, d.v)); kick(); }
-    else if (e && e.type === "pointerup") {
+    if (!d.on && e && e.type === "pointerup") {
       const el = document.elementFromPoint(e.clientX, e.clientY);
       const it = el && el.closest(".cat-item");
-      if (it) { stopAuto(); open(items.indexOf(it), true); }
+      if (it) {
+        setOpen(it.classList.contains("is-open") && e.pointerType === "touch" ? null : it);
+        if (e.pointerType === "touch") holdUntil = performance.now() + 6000;
+      }
+    } else if (e && e.pointerType === "touch") {
+      holdUntil = performance.now() + 2500;
     }
   }
   rail.addEventListener("pointerup", release);
   rail.addEventListener("pointercancel", release);
 
-  items.forEach((it, i) => {
-    // Abre ao passar o mouse (qualquer ponteiro que não seja toque)
-    it.addEventListener("pointerenter", (e) => { if (e.pointerType !== "touch" && !drag) { stopAuto(); open(i, false); } });
-    it.addEventListener("mouseenter", () => { if (!drag) { stopAuto(); open(i, false); } });
+  // teclado: focar um cartão abre e pausa
+  originals.forEach((it) => {
     const b = it.querySelector(".cat-poster");
-    b.addEventListener("click", (e) => { e.preventDefault(); stopAuto(); open(i, true); });
-    b.addEventListener("focus", () => { stopAuto(); open(i, true); });
-    b.addEventListener("keydown", (e) => {
-      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-      if (!d) return;
-      e.preventDefault();
-      items[(i + d + items.length) % items.length].querySelector(".cat-poster").focus();
-    });
+    if (!b) return;
+    b.addEventListener("click", (e) => e.preventDefault());
+    b.addEventListener("focus", () => { hover = true; setOpen(it); });
+    b.addEventListener("blur", () => { hover = false; setOpen(null); });
   });
-  root.querySelectorAll(".cat-arrow").forEach((a) => a.addEventListener("click", () => { stopAuto(); open(cur + (+a.dataset.dir || 1), true); }));
 
-  // Sem passar sozinho: o cartão só muda quando a pessoa passa o mouse, toca, arrasta ou usa as setas.
-  if (window.ResizeObserver) new ResizeObserver(() => { target = Math.max(minX(), Math.min(0, x)); kick(); }).observe(rail);
+  // só anda quando a seção está na tela
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((es) => { visible = es[0].isIntersecting; }).observe(rail);
+  }
 })();
 
-/* ---------- Carrossel de depoimentos ---------- */
+/* ---------- Depoimentos: faixa contínua que anda sozinha, sem setas ---------- */
 (function () {
-  const car = document.querySelector(".tcar");
-  if (!car) return;
-  const vp = car.querySelector(".tcar__viewport");
-  const cards = [].slice.call(car.querySelectorAll(".testimonial"));
-  const dotsBox = car.querySelector(".tcar__dots");
-  let auto = 0, paused = false;
-
-  const step = () => cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : vp.clientWidth;
-  const perView = () => Math.max(1, Math.round(vp.clientWidth / step()));
-  const pages = () => Math.max(1, cards.length - perView() + 1);
-  const current = () => Math.round(vp.scrollLeft / step());
-  const go = (i) => {
-    const n = pages();
-    const idx = ((i % n) + n) % n;
-    vp.scrollTo({ left: idx * step(), behavior: reduceMotion ? "auto" : "smooth" });
-  };
-
-  function buildDots() {
-    dotsBox.innerHTML = "";
-    for (let i = 0; i < pages(); i++) {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.setAttribute("role", "tab");
-      b.setAttribute("aria-label", "Depoimento " + (i + 1));
-      b.addEventListener("click", () => { go(i); restart(); });
-      dotsBox.appendChild(b);
-    }
-    syncDots();
+  const track = document.querySelector(".tcar__track");
+  if (!track) return;
+  if (reduceMotion) {
+    // sem animação: a faixa vira rolagem lateral normal
+    track.style.animation = "none";
+    track.parentElement.style.overflowX = "auto";
+    return;
   }
-  function syncDots() {
-    const c = Math.min(current(), pages() - 1);
-    [].forEach.call(dotsBox.children, (b, i) => b.setAttribute("aria-selected", i === c ? "true" : "false"));
-  }
-  function restart() {
-    clearInterval(auto);
-    if (reduceMotion) return;
-    auto = setInterval(() => { if (!paused) go(current() + 1); }, 5000);
-  }
-
-  car.querySelectorAll(".tcar__btn").forEach((b) => b.addEventListener("click", () => { go(current() + (+b.dataset.dir)); restart(); }));
-  vp.addEventListener("scroll", () => requestAnimationFrame(syncDots), { passive: true });
-  car.addEventListener("mouseenter", () => { paused = true; });
-  car.addEventListener("mouseleave", () => { paused = false; });
-  car.addEventListener("focusin", () => { paused = true; });
-  car.addEventListener("focusout", () => { paused = false; });
-  vp.addEventListener("touchstart", () => { paused = true; }, { passive: true });
-  window.addEventListener("resize", buildDots);
-  buildDots();
-  restart();
+  // duplica os cartões para a faixa emendar no fim e recomeçar sem pulo
+  [].slice.call(track.children).forEach((card) => {
+    const clone = card.cloneNode(true);
+    clone.setAttribute("aria-hidden", "true");
+    track.appendChild(clone);
+  });
+  // toque no celular pausa enquanto o dedo está em cima
+  const vp = track.parentElement;
+  vp.addEventListener("touchstart", () => { track.style.animationPlayState = "paused"; }, { passive: true });
+  vp.addEventListener("touchend", () => { track.style.animationPlayState = ""; }, { passive: true });
 })();
 
 /* ---------- Perguntas frequentes (base: Página 20) ---------- */
